@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from './components/header/header.component';
@@ -9,16 +9,11 @@ import { FooterComponent } from './components/footer/footer.component';
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, FooterComponent, CommonModule],
   template: `
-    <div class="loading-screen" [class.hidden]="!isLoading">
-      <div class="spinner-container">
-        <div class="spinner"></div>
-      </div>
-      <p class="loading-text">{{ loadingMessage }}</p>
+    <div class="ambient-backdrop" aria-hidden="true">
+      <div class="ambient-glow ambient-glow-top"></div>
+      <div class="ambient-grid"></div>
     </div>
-    <div class="fireflies">
-      <div class="firefly" *ngFor="let fly of fireflies" [style]="fly.style"></div>
-    </div>
-    <div class="app-container" [class.hidden]="isLoading">
+    <div class="app-container">
       <app-header></app-header>
       <main class="main-content">
         <router-outlet></router-outlet>
@@ -27,154 +22,48 @@ import { FooterComponent } from './components/footer/footer.component';
     </div>
   `,
   styles: [`
-    .loading-screen {
+    .ambient-backdrop {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background: var(--bg-primary);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 9999;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .loading-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
+      inset: 0;
       pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
     }
 
-    .spinner-container {
-      position: relative;
-      width: 80px;
-      height: 80px;
-    }
-
-    .spinner {
+    .ambient-glow-top {
       position: absolute;
-      width: 100%;
-      height: 100%;
-      border: 4px solid rgba(var(--charcoal-rgb), 0.12);
-      border-top: 4px solid var(--accent);
-      border-radius: 50%;
-      animation: spin 1s linear infinite;
-    }
-
-    :host-context(.dark-mode) .spinner {
-      border: 4px solid rgba(var(--cream-rgb), 0.14);
-      border-top: 4px solid var(--accent);
-    }
-
-    .spinner::before {
-      content: '';
-      position: absolute;
-      top: 50%;
+      top: -18%;
       left: 50%;
-      transform: translate(-50%, -50%);
-      width: 60%;
-      height: 60%;
-      border: 3px solid rgba(var(--charcoal-rgb), 0.16);
-      border-top: 3px solid var(--accent);
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite reverse;
+      transform: translateX(-50%);
+      width: min(1200px, 120vw);
+      height: 540px;
+      background: var(--bg-ambient);
+      filter: blur(20px);
     }
 
-    :host-context(.dark-mode) .spinner::before {
-      border: 3px solid rgba(var(--cream-rgb), 0.2);
-      border-top: 3px solid var(--accent);
-    }
-
-    @keyframes spin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-
-    .loading-text {
-      color: var(--text-heading);
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-top: 25px;
-      letter-spacing: 2px;
-      animation: pulse 1.5s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      opacity: 0.28;
+      background-image: radial-gradient(rgba(142, 142, 147, 0.16) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 10%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 10%, transparent 75%);
     }
 
     .app-container {
+      position: relative;
+      z-index: 1;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      opacity: 1;
-      transition: opacity 0.5s ease;
     }
-    
-    .app-container.hidden {
-      opacity: 0;
-    }
-    
+
     .main-content {
       flex: 1;
     }
   `]
 })
-export class AppComponent implements OnInit {
-  title = 'Portfolio';
-  isLoading = true;
-  loadingMessage = 'Getting things ready...';
-  fireflies: { style: string }[] = [];
-  
-  private messages = [
-    'Getting things ready...',
-    'Nearly there...',
-    'Almost done...',
-    'Just a moment...'
-  ];
-  private messageIndex = 0;
-
-  ngOnInit() {
-    // Generate fireflies
-    this.generateFireflies();
-    
-    // Cycle through messages
-    const messageInterval = setInterval(() => {
-      this.messageIndex = (this.messageIndex + 1) % this.messages.length;
-      this.loadingMessage = this.messages[this.messageIndex];
-    }, 400);
-
-    // Hide loading screen after 1.5 seconds
-    setTimeout(() => {
-      clearInterval(messageInterval);
-      this.isLoading = false;
-    }, 1500);
-  }
-
-  private generateFireflies() {
-    // Generate x / count number of fireflies with random positions and delays
-    const count = 100;
-    for (let i = 0; i < count; i++) {
-      const left = Math.random() * 100;
-      const delay = Math.random() * 15;
-      const duration = 15 + Math.random() * 10;
-      const tx = (Math.random() - 0.5) * 400;
-      const size = 3 + Math.random() * 5;
-      
-      this.fireflies.push({
-        style: `
-          left: ${left}%;
-          animation-delay: ${delay}s;
-          animation-duration: ${duration}s;
-          --tx: ${tx};
-          width: ${size}px;
-          height: ${size}px;
-        `
-      });
-    }
-  }
+export class AppComponent {
+  title = 'Kalana Warnakulasooriya — Portfolio';
 }

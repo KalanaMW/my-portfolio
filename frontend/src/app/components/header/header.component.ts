@@ -1,350 +1,515 @@
 import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from '../../services/theme.service';
+
+interface NavItem {
+  id: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, CommonModule],
+  imports: [CommonModule],
   template: `
     <header class="header" [class.scrolled]="isScrolled">
-      <nav class="navbar">
-        <div class="nav-brand">
-          <a routerLink="/" class="brand-link" (click)="scrollTo('home')">
-            <img src="assets/logo.png" alt="KW Logo" class="brand-logo">
+      <nav class="navbar" aria-label="Primary navigation">
+        <!-- Left: Apple-style stacked identity -->
+        <a href="#home" class="brand-link" (click)="scrollTo('home', $event)">
+          <img src="assets/logo.png" alt="KW Logo" class="brand-logo" width="30" height="30" />
+          <span class="brand-text">
             <span class="brand-name">Kalana Warnakulasooriya</span>
-          </a>
+            <span class="brand-role">Associate Software Engineer</span>
+          </span>
+        </a>
+
+        <!-- Center: Floating macOS Glass Segmented Control -->
+        <div class="nav-pill-wrap">
+          <div class="nav-pill" role="navigation" aria-label="Page sections">
+            <a
+              *ngFor="let item of navItems"
+              [href]="'#' + item.id"
+              class="nav-link"
+              [class.active]="activeSection === item.id"
+              (click)="scrollTo(item.id, $event)"
+            >
+              {{ item.label }}
+            </a>
+          </div>
         </div>
-        <div id="primary-navigation" class="nav-menu" [class.active]="isMenuOpen" [attr.inert]="isCompactNavigation && !isMenuOpen ? '' : null">
-          <a href="#home" class="nav-link" (click)="scrollTo('home')">Home</a>
-          <a href="#about" class="nav-link" (click)="scrollTo('about')">About</a>
-          <a href="#education" class="nav-link" (click)="scrollTo('education')">Education</a>
-          <a href="#experience" class="nav-link" (click)="scrollTo('experience')">Experience</a>
-          <a href="#projects" class="nav-link" (click)="scrollTo('projects')">Projects</a>
-          <a href="#skills" class="nav-link" (click)="scrollTo('skills')">Skills</a>
-          <a href="#awards" class="nav-link" (click)="scrollTo('awards')">Awards</a>
-          <a href="#activities" class="nav-link" (click)="scrollTo('activities')">Activities</a>
-          <a href="#contact" class="nav-link" (click)="scrollTo('contact')">Contact</a>
-          <button class="theme-toggle" (click)="toggleTheme()" [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'">
-            <svg *ngIf="!isDarkMode" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="5"/>
-              <line x1="12" y1="1" x2="12" y2="3"/>
-              <line x1="12" y1="21" x2="12" y2="23"/>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-              <line x1="1" y1="12" x2="3" y2="12"/>
-              <line x1="21" y1="12" x2="23" y2="12"/>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+
+        <!-- Right: External links + Theme Control -->
+        <div class="nav-actions">
+          <a
+            href="https://www.linkedin.com/in/kalana-madhumalka-19b787334"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-link"
+          >
+            <span>LinkedIn</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="action-link"
+          >
+            <span>Resume</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            type="button"
+            class="theme-toggle"
+            (click)="toggleTheme()"
+            [attr.aria-label]="isDarkMode ? 'Switch to light mode' : 'Switch to dark mode'"
+            [title]="isDarkMode ? 'Light mode' : 'Dark mode'"
+          >
+            <svg *ngIf="!isDarkMode" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
             </svg>
-            <svg *ngIf="isDarkMode" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg *ngIf="isDarkMode" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
             </svg>
           </button>
+
+          <button
+            type="button"
+            class="nav-toggle"
+            [class.open]="isMenuOpen"
+            (click)="toggleMenu()"
+            aria-controls="mobile-navigation"
+            [attr.aria-expanded]="isMenuOpen"
+            [attr.aria-label]="isMenuOpen ? 'Close menu' : 'Open menu'"
+          >
+            <span class="bar"></span>
+            <span class="bar"></span>
+          </button>
         </div>
-        <button type="button" class="nav-toggle" (click)="toggleMenu()" aria-controls="primary-navigation"
-                [attr.aria-expanded]="isMenuOpen" [attr.aria-label]="isMenuOpen ? 'Close navigation' : 'Open navigation'">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </button>
       </nav>
+
+      <!-- Mobile / Compact macOS Glass Sheet -->
+      <div
+        id="mobile-navigation"
+        class="mobile-sheet"
+        [class.active]="isMenuOpen"
+        [attr.inert]="!isMenuOpen ? '' : null"
+      >
+        <div class="mobile-sheet-grid">
+          <a
+            *ngFor="let item of navItems"
+            [href]="'#' + item.id"
+            class="mobile-link"
+            [class.active]="activeSection === item.id"
+            (click)="scrollTo(item.id, $event)"
+          >
+            {{ item.label }}
+          </a>
+        </div>
+        <div class="mobile-sheet-footer">
+          <a
+            href="https://www.linkedin.com/in/kalana-madhumalka-19b787334"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mobile-action"
+            (click)="closeMenu()"
+          >
+            LinkedIn ↗
+          </a>
+          <a
+            href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
+            download="Kalana_Warnakulasooriya_CV.pdf"
+            class="mobile-action primary"
+            (click)="closeMenu()"
+          >
+            Download Resume ↓
+          </a>
+        </div>
+      </div>
     </header>
   `,
   styles: [`
     .header {
-      background: rgba(255, 255, 255, 0.3);
-      backdrop-filter: blur(40px) saturate(180%);
-      -webkit-backdrop-filter: blur(40px) saturate(180%);
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
-      transition: all 0.3s ease;
-      border-bottom: 1px solid rgba(var(--charcoal-rgb), 0.08);
-      box-shadow: 0 2px 20px rgba(var(--charcoal-rgb), 0.05);
+      transition: background-color 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple), backdrop-filter 0.3s var(--ease-apple);
+      background: transparent;
+      border-bottom: 1px solid transparent;
     }
 
     .header.scrolled {
-      background: rgba(255, 255, 255, 0.5);
-      backdrop-filter: blur(50px) saturate(180%);
-      -webkit-backdrop-filter: blur(50px) saturate(180%);
-      box-shadow: 0 4px 30px rgba(var(--charcoal-rgb), 0.1);
-    }
-
-    :host-context(.dark-mode) .header {
-      background: rgba(var(--charcoal-rgb), 0.7);
-      border-bottom: 1px solid rgba(var(--cream-rgb), 0.12);
+      background: rgba(245, 245, 247, 0.72);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border-bottom-color: var(--border-color);
     }
 
     :host-context(.dark-mode) .header.scrolled {
-      background: rgba(var(--charcoal-rgb), 0.85);
-      box-shadow: 0 4px 30px rgba(var(--charcoal-rgb), 0.6);
+      background: rgba(11, 11, 13, 0.72);
     }
 
     .navbar {
-      max-width: 1400px;
+      max-width: 1320px;
       margin: 0 auto;
-      padding: 0 30px;
-      display: flex;
-      justify-content: space-between;
+      padding: 0 24px;
+      height: 64px;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      height: 75px;
+      gap: 16px;
     }
 
+    /* Brand */
     .brand-link {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
-      transition: all 0.3s ease;
-      outline: none;
-    }
-
-    .brand-link:focus {
-      outline: none;
+      transition: opacity 0.2s ease;
     }
 
     .brand-link:hover {
-      transform: translateY(-2px);
+      opacity: 0.85;
     }
 
     .brand-logo {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      box-shadow: 0 4px 12px rgba(var(--charcoal-rgb), 0.18);
-      transition: transform 0.3s ease;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
     }
 
-    .brand-logo:hover {
-      transform: scale(1.05);
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.18;
     }
 
     .brand-name {
-      font-size: 1.3rem;
-      font-weight: 700;
-      color: var(--palette-orange);
-      transition: color 0.3s ease;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-heading);
+      white-space: nowrap;
     }
 
-    .brand-name:hover {
-      color: rgba(var(--orange-rgb), 0.85);
+    .brand-role {
+      font-size: 0.69rem;
+      font-weight: 400;
+      color: var(--text-tertiary);
+      letter-spacing: -0.005em;
+      white-space: nowrap;
     }
 
-    :host-context(.dark-mode) .brand-name {
-      color: var(--palette-orange);
-    }
-
-    :host-context(.dark-mode) .brand-name:hover {
-      color: rgba(var(--orange-rgb), 0.9);
-    }
-
-    .nav-menu {
+    /* Center macOS Segmented Pill */
+    .nav-pill-wrap {
       display: flex;
-      gap: 24px;
+      justify-content: center;
+      min-width: 0;
+    }
+
+    .nav-pill {
+      display: inline-flex;
       align-items: center;
+      gap: 2px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--surface-pill);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--specular-top), 0 6px 24px rgba(0, 0, 0, 0.14);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
     }
 
     .nav-link {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-      transition: all 0.3s ease;
       position: relative;
-      padding: 8px 0;
-      border: none;
-      outline: none;
+      font-size: 0.77rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .nav-link::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .nav-link:hover::after {
-      width: 100%;
+    .nav-link:hover {
+      color: var(--text-heading);
+      background: rgba(142, 142, 147, 0.1);
     }
 
     .nav-link.active {
-      color: var(--accent);
+      color: var(--text-heading);
+      background: var(--surface-pill-active);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
-    .nav-link.active::after {
-      width: 100%;
+    /* Signature Apple/macOS luminous top glow on active pill */
+    .nav-link.active::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--text-heading);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
+      opacity: 0.85;
     }
 
-    :host-context(.dark-mode) .nav-link {
+    /* Right quick actions */
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      justify-self: end;
+    }
+
+    .action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
       color: var(--text-secondary);
+      white-space: nowrap;
+      transition: color 0.2s ease;
     }
 
-    :host-context(.dark-mode) .nav-link:hover,
-    :host-context(.dark-mode) .nav-link.active {
-      color: var(--accent);
+    .action-link .arrow {
+      font-size: 0.72rem;
+      opacity: 0.7;
+      transition: transform 0.2s var(--ease-apple), opacity 0.2s ease;
     }
 
-    :host-context(.dark-mode) .nav-link::after {
-      background: var(--accent);
+    .action-link:hover {
+      color: var(--text-heading);
+    }
+
+    .action-link:hover .arrow {
+      transform: translate(1.5px, -1.5px);
+      opacity: 1;
     }
 
     .theme-toggle {
-      background: rgba(var(--orange-rgb), 0.12);
-      border: none;
-      width: 42px;
-      height: 42px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      display: flex;
+      border: 1px solid var(--border-color);
+      background: var(--surface-pill);
+      color: var(--text-secondary);
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      padding: 0;
-      margin-left: 10px;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.25s var(--ease-apple);
+      box-shadow: var(--specular-top);
     }
 
     .theme-toggle:hover {
-      background: rgba(var(--orange-rgb), 0.18);
-      transform: rotate(20deg) scale(1.05);
+      color: var(--text-heading);
+      border-color: var(--border-strong);
+      background: var(--surface-pill-active);
+      transform: scale(1.05);
     }
 
-    .theme-toggle svg {
-      width: 22px;
-      height: 22px;
-      transition: transform 0.3s ease;
-    }
-
-    :host-context(.dark-mode) .theme-toggle {
-      background: rgba(var(--orange-rgb), 0.14);
-    }
-
-    :host-context(.dark-mode) .theme-toggle:hover {
-      background: rgba(var(--orange-rgb), 0.2);
-    }
-
+    /* Compact menu toggle */
     .nav-toggle {
       display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--surface-pill);
+      align-items: center;
+      justify-content: center;
       flex-direction: column;
-      cursor: pointer;
-      padding: 5px;
-      background: transparent;
-      border: 0;
-    }
-
-    .nav-toggle:focus-visible, .nav-link:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
+      gap: 5px;
+      padding: 0;
     }
 
     .bar {
-      width: 28px;
-      height: 3px;
-      background: var(--accent);
-      margin: 4px 0;
-      transition: 0.3s;
+      width: 15px;
+      height: 1.5px;
+      background: var(--text-heading);
       border-radius: 2px;
+      transition: transform 0.25s var(--ease-apple), opacity 0.2s ease;
     }
 
-    @media (max-width: 1250px) {
-      .brand-name {
+    .nav-toggle.open .bar:first-child {
+      transform: translateY(3.25px) rotate(45deg);
+    }
+
+    .nav-toggle.open .bar:last-child {
+      transform: translateY(-3.25px) rotate(-45deg);
+    }
+
+    /* Mobile Frosted Sheet */
+    .mobile-sheet {
+      display: none;
+      position: fixed;
+      top: 72px;
+      left: 16px;
+      right: 16px;
+      padding: 16px;
+      border-radius: 20px;
+      background: var(--glass-bg-strong);
+      border: 1px solid var(--glass-border-strong);
+      box-shadow: var(--glass-shadow-strong), var(--specular-top);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      opacity: 0;
+      transform: translateY(-10px) scale(0.98);
+      pointer-events: none;
+      transition: opacity 0.25s var(--ease-apple), transform 0.25s var(--ease-apple);
+    }
+
+    .mobile-sheet.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .mobile-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: center;
+      padding: 9px 8px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-link.active,
+    .mobile-link:hover {
+      color: var(--text-heading);
+      background: var(--surface-pill-active);
+      border-color: var(--border-color);
+    }
+
+    .mobile-sheet-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .mobile-action {
+      font-size: 0.78rem;
+      font-weight: 500;
+      text-align: center;
+      padding: 9px 12px;
+      border-radius: 10px;
+      color: var(--text-heading);
+      border: 1px solid var(--border-color);
+      background: var(--surface-subtle);
+    }
+
+    .mobile-action.primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: transparent;
+    }
+
+    @media (max-width: 1180px) {
+      .navbar {
+        grid-template-columns: 1fr auto;
+      }
+
+      .nav-pill-wrap,
+      .action-link {
         display: none;
       }
 
-      .nav-menu {
-        position: fixed;
-        left: -100%;
-        top: 75px;
-        flex-direction: column;
-        background: rgba(var(--white-rgb), 0.98);
-        backdrop-filter: blur(10px);
-        width: 100%;
-        text-align: center;
-        transition: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        box-shadow: 0 10px 40px rgba(var(--charcoal-rgb), 0.14);
-        padding: 30px 0;
-        gap: 25px;
-        max-height: calc(100dvh - 75px);
-        overflow-y: auto;
-      }
-
-      :host-context(.dark-mode) .nav-menu {
-        background: rgba(var(--charcoal-rgb), 0.98);
-      }
-
-      .nav-menu.active {
-        left: 0;
-      }
-
       .nav-toggle {
-        display: flex;
+        display: inline-flex;
       }
 
-      .nav-link {
-        font-size: 1.1rem;
-        padding: 12px 0;
+      .mobile-sheet {
+        display: block;
       }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       .navbar {
-        padding: 0 20px;
+        padding: 0 16px;
+        height: 58px;
       }
 
-      .brand-logo {
-        width: 45px;
-        height: 45px;
+      .brand-role {
+        display: none;
       }
 
-      .theme-toggle {
-        width: 38px;
-        height: 38px;
+      .brand-name {
+        font-size: 0.82rem;
       }
 
-      .theme-toggle svg {
-        width: 20px;
-        height: 20px;
+      .mobile-sheet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   `]
 })
 export class HeaderComponent implements OnInit, OnDestroy {
+  readonly navItems: NavItem[] = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'education', label: 'Education' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'awards', label: 'Awards' },
+    { id: 'activities', label: 'Activities' },
+    { id: 'contact', label: 'Contact' }
+  ];
+
   isMenuOpen = false;
   isScrolled = false;
-  isDarkMode = false;
-  isCompactNavigation = window.innerWidth <= 1250;
-  private themeSubscription?: any;
+  isDarkMode = true;
+  activeSection = 'home';
+  private themeSubscription?: { unsubscribe(): void };
 
   constructor(private themeService: ThemeService) {}
 
   ngOnInit() {
     this.themeSubscription = this.themeService.darkMode$.subscribe(
-      isDark => this.isDarkMode = isDark
+      isDark => (this.isDarkMode = isDark)
     );
+    this.updateScrollState();
   }
 
   ngOnDestroy() {
-    if (this.themeSubscription) {
-      this.themeSubscription.unsubscribe();
-    }
+    this.themeSubscription?.unsubscribe();
   }
 
   @HostListener('window:scroll')
   onWindowScroll() {
-    this.isScrolled = window.pageYOffset > 50;
+    this.updateScrollState();
   }
 
   @HostListener('window:resize')
   onWindowResize() {
-    this.isCompactNavigation = window.innerWidth <= 1250;
-    if (!this.isCompactNavigation) this.closeMenu();
+    if (window.innerWidth > 1180 && this.isMenuOpen) {
+      this.closeMenu();
+    }
   }
 
   @HostListener('document:keydown.escape')
@@ -360,16 +525,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.isMenuOpen = false;
   }
 
-  scrollTo(sectionId: string) {
+  scrollTo(sectionId: string, event?: Event) {
+    event?.preventDefault();
     this.closeMenu();
+    this.activeSection = sectionId;
     const element = document.getElementById(sectionId);
     if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      
+      const headerOffset = 74;
+      const offsetPosition = element.getBoundingClientRect().top + window.scrollY - headerOffset;
       window.scrollTo({
-        top: offsetPosition,
+        top: Math.max(0, offsetPosition),
         behavior: 'smooth'
       });
     }
@@ -377,5 +542,20 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   toggleTheme() {
     this.themeService.toggleTheme();
+  }
+
+  private updateScrollState() {
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    this.isScrolled = scrollY > 24;
+
+    const triggerOffset = 150;
+    let current = 'home';
+    for (const item of this.navItems) {
+      const el = document.getElementById(item.id);
+      if (el && el.getBoundingClientRect().top <= triggerOffset) {
+        current = item.id;
+      }
+    }
+    this.activeSection = current;
   }
 }

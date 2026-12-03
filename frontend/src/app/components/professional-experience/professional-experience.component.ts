@@ -6,14 +6,12 @@ type HighlightIcon = 'erp' | 'plantation' | 'reporting' | 'production';
 
 interface ExperiencePhoto {
   title: string;
-  /** Local asset path, or null to show the designed placeholder. */
   src: string | null;
   alt: string;
   caption: string;
   category: PhotoCategory;
   objectPosition?: string;
   objectFit?: 'cover' | 'contain';
-  bg?: string;
 }
 
 interface ExperienceRole {
@@ -33,14 +31,9 @@ interface ProjectHighlight {
   description: string;
   tags: string[];
   icon: HighlightIcon;
-  /** Marks the primary project; rendered as a full-width featured card. */
   featured?: boolean;
-  /** Tag to visually emphasise (e.g. field deployment). */
   emphasis?: string;
-  /** Optional approved client logo path. Leave null to use the icon tile. */
-  logo?: string | null;
   tier?: 'flagship' | 'deployment' | 'client';
-  tierLabel?: string;
 }
 
 @Component({
@@ -54,26 +47,32 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
   @ViewChild('lightbox') lightbox!: ElementRef<HTMLDialogElement>;
 
   readonly technologies = [
-    '.NET',
+    'ASP.NET Core (.NET 6/8)',
     'C#',
+    'React',
     'Clean Architecture',
     'RabbitMQ',
     'Dapper',
+    'EF Core',
     'SQL Server',
-    'React',
+    'T-SQL',
+    'Redis',
+    'Docker',
+    'Azure DevOps',
+    'SSDT',
     'REST APIs'
   ];
 
   readonly roles: ExperienceRole[] = [
     {
       title: 'Associate Software Engineer',
-      type: 'Full-time',
+      type: 'Contract',
       start: 'Aug 2026',
       startIso: '2026-08',
       end: 'Present',
       endIso: null,
       current: true,
-      summary: 'Engineering core modules for the Lankem ERP system using Clean Architecture, .NET, RabbitMQ, Dapper, SQL Server, and React, alongside on-site client field deployments.'
+      summary: 'Develop ERP features across finance, payroll, inventory, sales, and plantation operations; collaborate with QA on defect resolution, release validation, and client requirements.'
     },
     {
       title: 'Software Engineer Intern',
@@ -83,54 +82,51 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
       end: 'Aug 2026',
       endIso: '2026-08',
       current: false,
-      summary: 'Hands-on enterprise engineering across .NET backends, Dapper data access, RabbitMQ messaging, database development, bug fixing, and on-site plantation deployments.'
+      summary: 'Completed a six-month internship in full-stack ERP development, reporting, and deployment support; promoted to Associate Software Engineer.'
     }
   ];
 
   readonly responsibilities = [
-    'Enterprise ERP architecture & development with .NET, C#, Clean Architecture and React',
-    'Asynchronous event-driven messaging and message queues with RabbitMQ',
-    'High-performance data access and database development with Dapper & SQL Server',
-    'Direct on-site client engagement, field deployment, and user training on plantation estates',
-    'Enterprise debugging, bug fixing, software testing, and production deployment'
+    'Contributed 84 merged pull requests across four enterprise ERP platforms using React, ASP.NET Core, and SQL Server',
+    'Full-stack module architecture with Clean Architecture, Dapper, EF Core, T-SQL stored procedures, and RabbitMQ',
+    'Production debugging, regression testing, code reviews, and release validation with QA and project leads',
+    'Direct on-site client rollouts, user training, and digital weighment validation across plantation estates'
   ];
 
   readonly flagshipProject: ProjectHighlight = {
-    client: 'Lankem',
-    title: 'Enterprise Resource Planning (ERP) System',
-    description: "Engineered core modules for Lankem's enterprise ERP system across domain models, business logic, and UI. Architected with Clean Architecture, RabbitMQ message queues, high-performance Dapper data access, SQL Server, and React. Handled business logic, performance optimization, debugging, and production releases.",
-    tags: ['.NET', 'Clean Architecture', 'RabbitMQ', 'Dapper', 'SQL Server', 'React'],
+    client: 'Lankem ERP',
+    title: 'Enterprise Resource Planning Platform',
+    description: 'Built five Fixed Assets screens end-to-end with depreciation schedules, audit history, and transaction-safe batch posting. Redesigned Payroll GL Mapping with core accounting synchronization, restored RabbitMQ-based salary execution, and extended Gratis issuance, crop forecast uploads, mobile attendance filters, and Excel reporting.',
+    tags: ['React', 'ASP.NET Core', 'C#', 'RabbitMQ', 'Dapper', 'SQL Server'],
     icon: 'erp',
     featured: true,
-    tier: 'flagship',
-    tierLabel: 'Primary Enterprise Project'
+    tier: 'flagship'
   };
 
   readonly deploymentProject: ProjectHighlight = {
-    client: 'SLSPC (Sri Lanka State Plantations Corporation)',
-    title: 'Plantation Management & On-Site Field Deployment',
-    description: 'On-site deployment and client training across plantation estates. Led live system onboarding and interactive training sessions for estate supervisors and managers on the mobile app and web dashboard to ensure smooth operational rollout.',
-    tags: ['On-Site Deployment', 'Client Training', 'Plantation Operations', 'Mobile & Web Rollout'],
-    emphasis: 'On-Site Deployment',
+    client: 'SLSPC Estate Digitalization',
+    title: 'Plantation Management & On-Site Field Rollout',
+    description: 'Resolved employee registration, approval, payroll, and attendance permission defects; supported a five-day Rangalla Tea Estate rollout with hands-on user training and digital weighment validation across mobile and web platforms.',
+    tags: ['On-Site Rollout', 'Client Training', 'Digital Weighment', 'Mobile & Web'],
+    emphasis: 'On-Site Rollout',
     icon: 'plantation',
-    tier: 'deployment',
-    tierLabel: 'Client Engagement & Deployment'
+    tier: 'deployment'
   };
 
   readonly secondaryProjects: ProjectHighlight[] = [
     {
-      client: 'Ispahani',
-      title: 'Production Systems',
-      description: 'Maintained and enhanced software modules supporting factory operations and production workflows.',
-      tags: ['Production', 'Factory operations', 'Enhancements'],
+      client: 'Ispahani ERP (Cultive8)',
+      title: 'Dryer Mouth & Finished Good Production',
+      description: 'Implemented Dryer Mouth and Finished Good Production screens end-to-end, including nine SQL stored procedures, schema changes, REST APIs, and role-based permissions.',
+      tags: ['9 Stored Procedures', 'Schema Design', 'RBAC', 'Full-Stack'],
       icon: 'production',
       tier: 'client'
     },
     {
-      client: 'Browns Agri',
-      title: 'Reporting Systems',
-      description: 'Developed and maintained reporting modules that transform agricultural operational data into business intelligence.',
-      tags: ['Reporting', 'Business Intelligence', 'Data'],
+      client: 'Browns Agri ERP',
+      title: 'Operational & Checkroll Reporting',
+      description: 'Enhanced 20+ operational and checkroll reports with cascading filters and exports; improved GTN/GRN tracking, download audit details, and SQL data reliability.',
+      tags: ['20+ Reports', 'GTN / GRN', 'SQL Reliability', 'Exports'],
       icon: 'reporting',
       tier: 'client'
     }
@@ -157,7 +153,7 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
       title: 'SLSPC Plantation Site',
       src: 'assets/professional-experience/slspc-field-deployment-site.jpg',
       alt: 'On-site during SLSPC plantation deployment',
-      caption: 'On-site during the SLSPC plantation rollout',
+      caption: 'On-site during the five-day Rangalla Tea Estate rollout',
       category: 'Field',
       objectPosition: 'center 22%'
     }
@@ -176,18 +172,6 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
     return this.activeIndex === null ? null : this.photos[this.activeIndex];
   }
 
-  get hasPhotos(): boolean {
-    return this.photos.some(photo => photo.src !== null);
-  }
-
-  get allProjects(): ProjectHighlight[] {
-    return [this.flagshipProject, this.deploymentProject, ...this.secondaryProjects];
-  }
-
-  get totalProjectsCount(): number {
-    return this.allProjects.length;
-  }
-
   ngAfterViewInit(): void {
     const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (reduceMotion || typeof IntersectionObserver === 'undefined') return;
@@ -201,7 +185,7 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
           this.revealObserver?.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
     root.querySelectorAll('.reveal').forEach(el => this.revealObserver!.observe(el));
   }
@@ -245,7 +229,6 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
       event.preventDefault();
       this.movePhoto(event.key === 'ArrowRight' ? 1 : -1);
     }
-    // Native dialog handles Escape, focus trapping and background inertness.
   }
 
   onTouchStart(event: TouchEvent): void {
@@ -261,10 +244,6 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
 
   onPhotoError(photo: ExperiencePhoto): void {
     photo.src = null;
-  }
-
-  onLogoError(highlight: ProjectHighlight): void {
-    highlight.logo = null;
   }
 
   ngOnDestroy(): void {
