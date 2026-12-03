@@ -118,7 +118,7 @@ import { CommonModule } from '@angular/common';
     .brand-tagline {
       font-family: var(--font-mono);
       font-size: 0.72rem;
-      color: var(--text-tertiary);
+      color: var(--accent-code);
       margin: 0 0 10px;
     }
 
@@ -162,7 +162,7 @@ import { CommonModule } from '@angular/common';
     }
 
     .footer-col a:hover {
-      color: var(--text-heading);
+      color: var(--accent-code);
     }
 
     .footer-bottom {

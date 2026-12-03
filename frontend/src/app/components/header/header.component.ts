@@ -245,9 +245,9 @@ interface NavItem {
     }
 
     .nav-link.active {
-      color: var(--text-heading);
+      color: var(--accent-code);
       background: var(--surface-pill-active);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(var(--code-rgb), 0.2);
     }
 
     /* Signature Apple/macOS luminous top glow on active pill */
@@ -260,9 +260,9 @@ interface NavItem {
       width: 24px;
       height: 2px;
       border-radius: 999px;
-      background: var(--text-heading);
-      box-shadow: 0 0 10px rgba(255, 255, 255, 0.75);
-      opacity: 0.85;
+      background: var(--accent-code);
+      box-shadow: 0 0 12px rgba(var(--code-rgb), 0.9);
+      opacity: 0.95;
     }
 
     /* Right quick actions */
@@ -292,7 +292,7 @@ interface NavItem {
     }
 
     .action-link:hover {
-      color: var(--text-heading);
+      color: var(--accent-code);
     }
 
     .action-link:hover .arrow {

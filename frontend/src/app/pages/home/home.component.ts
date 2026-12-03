@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { trigger, state, style, transition, animate } from '@angular/animations';
@@ -10,6 +10,13 @@ interface SkillGroup {
   title: string;
   tag: string;
   items: string[];
+}
+
+interface LightboxPhoto {
+  src: string;
+  title: string;
+  caption: string;
+  category: string;
 }
 
 @Component({
@@ -28,9 +35,9 @@ interface SkillGroup {
         height: '*',
         opacity: '1',
         overflow: 'visible',
-        marginTop: '14px'
+        marginTop: '12px'
       })),
-      transition('collapsed <=> expanded', animate('280ms cubic-bezier(0.22, 1, 0.36, 1)'))
+      transition('collapsed <=> expanded', animate('260ms cubic-bezier(0.22, 1, 0.36, 1)'))
     ])
   ],
   template: `
@@ -46,7 +53,7 @@ interface SkillGroup {
                 <span class="mac-dot green"></span>
               </div>
               <div class="mac-address-pill" aria-label="Portfolio URL">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <svg class="lock-icon" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                   <rect x="4" y="11" width="16" height="10" rx="2"/>
                   <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
                 </svg>
@@ -64,13 +71,24 @@ interface SkillGroup {
                 <span class="hero-location-chip">Kurunegala / Colombo, Sri Lanka</span>
               </div>
 
-              <h1 class="hero-headline">
-                I engineer enterprise<br />
-                systems &amp; <span class="serif-italic hero-serif">experiences.</span>
-              </h1>
+              <div class="hero-split">
+                <!-- Left: Monumental Typography, Bio, CTAs & Metrics -->
+                <div class="hero-main-col">
+                  <h1 class="hero-headline">
+                    I engineer enterprise<br />
+                    systems &amp; <span class="serif-italic hero-serif">experiences.</span>
+                  </h1>
 
-              <div class="hero-lower">
-                <div class="hero-actions-col">
+                  <div class="hero-intro">
+                    <p class="bio-lead">
+                      <span class="code-accent">Engineer</span> at Agrithmics (Cultive8).
+                    </p>
+                    <p class="bio-sub">
+                      Final-year IT &amp; Management undergraduate at University of Moratuwa,
+                      building full-stack ERP platforms with React, ASP.NET Core, RabbitMQ, and SQL Server.
+                    </p>
+                  </div>
+
                   <div class="hero-buttons">
                     <a
                       href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
@@ -109,24 +127,25 @@ interface SkillGroup {
                   </div>
                 </div>
 
-                <div class="hero-identity-card">
-                  <img
-                    src="assets/profile.png"
-                    alt="Kalana Warnakulasooriya"
-                    class="hero-avatar"
-                    width="82"
-                    height="82"
-                  />
-                  <div class="hero-bio">
-                    <p class="bio-lead">Engineer at Agrithmics (Cultive8).</p>
-                    <p class="bio-sub">
-                      Final-year IT &amp; Management undergraduate at University of Moratuwa,
-                      building full-stack ERP platforms with React, ASP.NET Core, RabbitMQ, and SQL Server.
-                    </p>
-                    <div class="bio-links">
-                      <a href="https://github.com/KalanaMW" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                      <a href="https://www.linkedin.com/in/kalana-madhumalka-19b787334" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-                      <a href="mailto:kalanam890@gmail.com">Email ↗</a>
+                <!-- Right: Prominent Large Studio Portrait Card -->
+                <div class="hero-portrait-col">
+                  <div class="hero-portrait-card">
+                    <div class="portrait-frame">
+                      <img
+                        src="assets/profile.png"
+                        alt="Kalana Warnakulasooriya"
+                        class="hero-portrait-img"
+                        width="760"
+                        height="1019"
+                      />
+                    </div>
+                    <div class="portrait-footer">
+                      <span class="portrait-name">Kalana Warnakulasooriya</span>
+                      <div class="bio-links">
+                        <a href="https://github.com/KalanaMW" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/kalana-madhumalka-19b787334" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                        <a href="mailto:kalanam890@gmail.com">Email ↗</a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -162,7 +181,7 @@ interface SkillGroup {
           <div class="about-bento">
             <div class="bento-card about-narrative">
               <p class="about-lead">
-                I'm an Associate Software Engineer at Agrithmics (Cultive8) and a final-year IT &amp; Management undergraduate at the University of Moratuwa with 10+ months of enterprise ERP development experience.
+                I'm an <span class="code-accent">Associate Software Engineer</span> at Agrithmics (Cultive8) and a final-year IT &amp; Management undergraduate at the University of Moratuwa with 10+ months of enterprise ERP development experience.
               </p>
               <p class="about-body">
                 Across 84 merged pull requests on four ERP platforms, my primary work centers on engineering full-stack modules for the Lankem Enterprise Resource Planning system using React, ASP.NET Core, Clean Architecture, RabbitMQ, Dapper, and SQL Server. I also handle on-site field deployments and user training across plantation estates (SLSPC), alongside contributing to production (Ispahani) and reporting (Browns Agri) systems.
@@ -171,7 +190,7 @@ interface SkillGroup {
 
             <div class="bento-card about-feature">
               <div class="bento-media">
-                <img src="assets/focus-areas.png" alt="Focus Areas" loading="lazy" />
+                <img src="assets/focus-areas.png" alt="Focus Areas" class="media-focus" loading="lazy" />
               </div>
               <div class="bento-copy">
                 <span class="card-kicker">Core Focus</span>
@@ -182,7 +201,7 @@ interface SkillGroup {
 
             <div class="bento-card about-feature">
               <div class="bento-media">
-                <img src="assets/Soft Skills.png" alt="Key Strengths" loading="lazy" />
+                <img src="assets/Soft Skills.png" alt="Key Strengths" class="media-strengths" loading="lazy" />
               </div>
               <div class="bento-copy">
                 <span class="card-kicker">Collaboration</span>
@@ -218,7 +237,7 @@ interface SkillGroup {
         <div class="container">
           <div class="apple-section-head">
             <span class="apple-eyebrow">Academic Background</span>
-            <h2 class="apple-section-title">Education</h2>
+            <h2 class="apple-section-title">Edu<span class="serif-italic">cation</span></h2>
             <p class="apple-section-subtitle">
               Blending software engineering, systems architecture, and business management.
             </p>
@@ -264,7 +283,7 @@ interface SkillGroup {
                   <h3>Diploma in Business Management</h3>
                   <span class="mono-date">Nov 2024 – Dec 2025</span>
                 </div>
-                <p class="edu-inst">IMBS Green Campus, Sri Lanka</p>
+                <p class="edu-inst">IMBS Green Campus, Sri Lanka · 20th Convocation</p>
                 <div class="edu-tags">
                   <span class="pill-tag accent">Merit Pass · GPA 3.89 / 4.00</span>
                 </div>
@@ -280,8 +299,13 @@ interface SkillGroup {
                   <h3>Maliyadeva College, Kurunegala</h3>
                   <span class="mono-date">2012 – 2022</span>
                 </div>
-                <p class="edu-inst">G.C.E. A/L (2021) Physical Science · Z-score: 1.3533</p>
-                <p class="edu-note">A/L: Chemistry (B), Physics (B), Combined Mathematics (C) · O/L (2017): 7 As, 2 Bs (English Medium)</p>
+                <p class="edu-inst">G.C.E. A/L 2021 (2022) · Physical Science Stream</p>
+                <div class="edu-tags">
+                  <span class="pill-tag accent">Z-Score 1.3533</span>
+                  <span class="pill-tag">District Rank 298</span>
+                  <span class="pill-tag">Island Rank 3840</span>
+                </div>
+                <p class="edu-note edu-note-spaced">A/L: Chemistry (B), Physics (B), Combined Maths (C) · O/L: 7 As, 2 Bs (English Medium)</p>
               </div>
             </article>
           </div>
@@ -562,15 +586,21 @@ interface SkillGroup {
             <span class="apple-eyebrow">Recognition</span>
             <h2 class="apple-section-title">Honors &amp; <span class="serif-italic">Awards</span></h2>
             <p class="apple-section-subtitle">
-              Competitive programming and university hackathon achievements across Sri Lanka.
+              Competitive programming and university hackathon achievements across Sri Lanka. Click any image to view full size.
             </p>
           </div>
 
           <div class="awards-grid">
             <article class="award-card">
-              <div class="award-media">
-                <img src="assets/CodeArena.jpg" alt="CodeAréna '25" loading="lazy" />
-              </div>
+              <button
+                type="button"
+                class="award-media"
+                (click)="openLightbox('assets/CodeArena.jpg', 'CodeAréna \\'25 — 1st Runner-up', 'IET KDU · Team Terminus-Nexus among 50+ university teams (Oct 2025).', 'Award')"
+                aria-label="Enlarge CodeAréna '25 photo"
+              >
+                <img src="assets/CodeArena.jpg" alt="CodeAréna '25" class="award-img-codearena" loading="lazy" />
+                <span class="zoom-chip" aria-hidden="true">↗</span>
+              </button>
               <div class="award-body">
                 <div class="award-top">
                   <span class="award-rank">1st Runner-up</span>
@@ -582,9 +612,35 @@ interface SkillGroup {
             </article>
 
             <article class="award-card">
-              <div class="award-media">
-                <img src="assets/Coderush 2024.JPG" alt="CodeRush 2024" loading="lazy" />
+              <button
+                type="button"
+                class="award-media award-media-contain"
+                (click)="openLightbox('assets/MoraXtreme_10.jpg', 'MoraXtreme 10.0 — Finalist', 'IEEE University of Moratuwa · Team NEXUS_TERMINUS selected among top finalists (Oct 2025).', 'Award')"
+                aria-label="Enlarge MoraXtreme 10.0 Finalists poster"
+              >
+                <img src="assets/MoraXtreme_10.jpg" alt="MoraXtreme 10.0 Finalists Poster" loading="lazy" />
+                <span class="zoom-chip" aria-hidden="true">↗</span>
+              </button>
+              <div class="award-body">
+                <div class="award-top">
+                  <span class="award-rank">Finalist</span>
+                  <span class="mono-date">Oct 2025</span>
+                </div>
+                <h3>MoraXtreme 10.0</h3>
+                <p>IEEE UoM · Led team NEXUS_TERMINUS to the Grand Finale in one of Sri Lanka's premier algorithmic coding competitions.</p>
               </div>
+            </article>
+
+            <article class="award-card">
+              <button
+                type="button"
+                class="award-media"
+                (click)="openLightbox('assets/Coderush 2024.JPG', 'CodeRush 2024 — 1st Runner-up', 'INTECS · Competitive algorithmic programming award ceremony.', 'Award')"
+                aria-label="Enlarge CodeRush 2024 photo"
+              >
+                <img src="assets/Coderush 2024.JPG" alt="CodeRush 2024" class="award-img-coderush" loading="lazy" />
+                <span class="zoom-chip" aria-hidden="true">↗</span>
+              </button>
               <div class="award-body">
                 <div class="award-top">
                   <span class="award-rank">1st Runner-up</span>
@@ -596,9 +652,15 @@ interface SkillGroup {
             </article>
 
             <article class="award-card">
-              <div class="award-media">
-                <img src="assets/Devthon 2.0.jpg" alt="Devthon 2.0" loading="lazy" />
-              </div>
+              <button
+                type="button"
+                class="award-media award-media-contain"
+                (click)="openLightbox('assets/Devthon 2.0.jpg', 'Devthon 2.0 — 2nd Runner-up', 'Rotaract · Third Place certificate awarded to Team X Force (Apr 2025).', 'Award')"
+                aria-label="Enlarge Devthon 2.0 certificate"
+              >
+                <img src="assets/Devthon 2.0.jpg" alt="Devthon 2.0 Certificate" loading="lazy" />
+                <span class="zoom-chip" aria-hidden="true">↗</span>
+              </button>
               <div class="award-body">
                 <div class="award-top">
                   <span class="award-rank">2nd Runner-up</span>
@@ -608,190 +670,271 @@ interface SkillGroup {
                 <p>Rotaract · Hackathon focused on innovative architecture, product design, and rapid prototyping.</p>
               </div>
             </article>
-
-            <article class="award-card award-card-typographic">
-              <div class="award-trophy-stage" aria-hidden="true">
-                <span class="award-monogram serif-italic">10.0</span>
-                <span class="award-org-pill">IEEE · University of Moratuwa</span>
-              </div>
-              <div class="award-body">
-                <div class="award-top">
-                  <span class="award-rank">Finalist</span>
-                  <span class="mono-date">Oct 2025</span>
-                </div>
-                <h3>MoraXtreme 10.0</h3>
-                <p>IEEE · Served as team leader in one of Sri Lanka's premier algorithmic coding competitions.</p>
-              </div>
-            </article>
           </div>
         </div>
       </section>
 
-      <!-- Activities Section -->
+      <!-- Activities Section: Fixed-Height Scrollable macOS Columns -->
       <section id="activities" class="section">
         <div class="container">
           <div class="apple-section-head">
-            <span class="apple-eyebrow">Community &amp; Leadership</span>
+            <span class="apple-eyebrow">Community &amp; Milestones</span>
             <h2 class="apple-section-title">Leadership &amp; <span class="serif-italic">Activities</span></h2>
             <p class="apple-section-subtitle">
-              Industry coordination, community service, academic excellence, and martial arts discipline.
+              Scroll inside each panel to explore volunteering, convocation &amp; exam records, and martial arts milestones.
             </p>
           </div>
 
           <div class="activities-grid">
-            <!-- Volunteering & Community Service -->
+            <!-- Column 1: Volunteering & Community Service -->
             <div class="bento-card activity-group">
               <div class="activity-group-head">
-                <span class="card-kicker">Volunteering</span>
-                <h3>Community &amp; Industry</h3>
+                <div>
+                  <span class="card-kicker">Volunteering</span>
+                  <h3>Community &amp; Industry</h3>
+                </div>
+                <span class="scroll-hint" aria-hidden="true">Scroll ↕</span>
               </div>
 
-              <div class="accordion-list">
-                <div class="accordion-item" [class.expanded]="expandedItems['coordinator']">
-                  <button type="button" class="accordion-trigger" (click)="toggleItem('coordinator')">
-                    <img src="assets/uom-logo.png" alt="UoM Logo" class="org-thumb" loading="lazy" />
-                    <span class="accordion-meta">
-                      <strong>Company Coordinator</strong>
-                      <span>Faculty of IT Career Fair 2025 · UoM</span>
-                    </span>
-                    <span class="chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="accordion-body" [@slideDown]="expandedItems['coordinator'] ? 'expanded' : 'collapsed'">
-                    <p>Represented Axinom as Company Coordinator, connecting emerging tech talent with industry engineers and supporting career fair operations.</p>
-                    <img
-                      src="assets/volunteering company coordinator for axinom at career fare .jpeg"
-                      alt="Axinom Career Fair Coordinator"
-                      class="activity-thumb"
-                      loading="lazy"
-                      (click)="openImageGallery('volunteering', 0)"
-                    />
+              <div class="activity-scroll-area">
+                <div class="accordion-list">
+                  <div class="accordion-item" [class.expanded]="expandedItems['coordinator']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('coordinator')">
+                      <img src="assets/uom-logo.png" alt="UoM Logo" class="org-thumb" loading="lazy" />
+                      <span class="accordion-meta">
+                        <strong>Company Coordinator</strong>
+                        <span>Faculty of IT Career Fair 2025 · UoM</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['coordinator'] ? 'expanded' : 'collapsed'">
+                      <p>Represented Axinom as Company Coordinator, connecting emerging tech talent with industry engineers and supporting career fair operations.</p>
+                      <img
+                        src="assets/volunteering company coordinator for axinom at career fare .jpeg"
+                        alt="Axinom Career Fair Coordinator"
+                        class="activity-thumb"
+                        loading="lazy"
+                        (click)="openLightbox('assets/volunteering company coordinator for axinom at career fare .jpeg', 'Company Coordinator — Axinom', 'Faculty of IT Career Fair 2025, University of Moratuwa.', 'Volunteering')"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                <div class="accordion-item" [class.expanded]="expandedItems['csr']">
-                  <button type="button" class="accordion-trigger" (click)="toggleItem('csr')">
-                    <img src="assets/imbs-logo.png" alt="IMBS Logo" class="org-thumb" loading="lazy" />
-                    <span class="accordion-meta">
-                      <strong>CSR Project Team Lead</strong>
-                      <span>IMBS Green Campus · Virtusa CSR</span>
-                    </span>
-                    <span class="chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="accordion-body" [@slideDown]="expandedItems['csr'] ? 'expanded' : 'collapsed'">
-                    <p>"Empowering the Future – One Child at a Time": Led school donations, tree planting, and an IoT workshop with Gavesha.space, and participated in a CSR initiative with Virtusa.</p>
-                    <div class="mini-carousel">
-                      <div class="carousel-track" [style.transform]="'translateX(-' + (carouselIndices['csr'] * 100) + '%)'">
-                        <img src="assets/Volunteering imbs csr image 1.jpeg" alt="IMBS CSR Project 1" loading="lazy" (click)="openImageGallery('volunteering', 1)" />
-                        <img src="assets/Volunteering imbs csr image 2.jpeg" alt="IMBS CSR Project 2" loading="lazy" (click)="openImageGallery('volunteering', 2)" />
-                        <img src="assets/Volunteering imbs csr image 3.jpg" alt="IMBS CSR Project 3" loading="lazy" (click)="openImageGallery('volunteering', 3)" />
+                  <div class="accordion-item" [class.expanded]="expandedItems['csr']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('csr')">
+                      <img src="assets/imbs-logo.png" alt="IMBS Logo" class="org-thumb" loading="lazy" />
+                      <span class="accordion-meta">
+                        <strong>CSR Project Team Lead</strong>
+                        <span>IMBS Green Campus · Virtusa CSR</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['csr'] ? 'expanded' : 'collapsed'">
+                      <p>"Empowering the Future – One Child at a Time": Led school donations, tree planting, and an IoT workshop with Gavesha.space, and participated in a CSR initiative with Virtusa.</p>
+                      <div class="mini-carousel">
+                        <div class="carousel-track" [style.transform]="'translateX(-' + (carouselIndices['csr'] * 100) + '%)'">
+                          <img src="assets/Volunteering imbs csr image 1.jpeg" alt="IMBS CSR Project 1" loading="lazy" (click)="openLightbox('assets/Volunteering imbs csr image 1.jpeg', 'IMBS CSR Initiative (1/3)', 'School donations, tree planting, and IoT workshop.', 'Volunteering')" />
+                          <img src="assets/Volunteering imbs csr image 2.jpeg" alt="IMBS CSR Project 2" loading="lazy" (click)="openLightbox('assets/Volunteering imbs csr image 2.jpeg', 'IMBS CSR Initiative (2/3)', 'Student outreach and community service program.', 'Volunteering')" />
+                          <img src="assets/Volunteering imbs csr image 3.jpg" alt="IMBS CSR Project 3" loading="lazy" (click)="openLightbox('assets/Volunteering imbs csr image 3.jpg', 'IMBS CSR Initiative (3/3)', 'Hands-on IoT workshop with Gavesha.space.', 'Volunteering')" />
+                        </div>
+                        <button type="button" class="carousel-btn prev" (click)="previousImage('csr')" *ngIf="carouselIndices['csr'] > 0" aria-label="Previous CSR photo">‹</button>
+                        <button type="button" class="carousel-btn next" (click)="nextImage('csr', 3)" *ngIf="carouselIndices['csr'] < 2" aria-label="Next CSR photo">›</button>
                       </div>
-                      <button type="button" class="carousel-btn prev" (click)="previousImage('csr')" *ngIf="carouselIndices['csr'] > 0" aria-label="Previous CSR photo">‹</button>
-                      <button type="button" class="carousel-btn next" (click)="nextImage('csr', 3)" *ngIf="carouselIndices['csr'] < 2" aria-label="Next CSR photo">›</button>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item" [class.expanded]="expandedItems['certificate']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('certificate')">
+                      <img src="assets/imbs-logo.png" alt="IMBS Logo" class="org-thumb" loading="lazy" />
+                      <span class="accordion-meta">
+                        <strong>Certificate of Appreciation</strong>
+                        <span>Secondary School Gonahena · Mar 2025</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['certificate'] ? 'expanded' : 'collapsed'">
+                      <p>Awarded for conducting an educational Robotics &amp; IoT Workshop supporting student STEM learning.</p>
+                      <img
+                        src="assets/imbs diploma csr Certificate of Appreciation.jpg"
+                        alt="Certificate of Appreciation"
+                        class="activity-thumb"
+                        loading="lazy"
+                        (click)="openLightbox('assets/imbs diploma csr Certificate of Appreciation.jpg', 'Certificate of Appreciation', 'Awarded by Secondary School Gonahena for conducting a Robotics Workshop (Mar 2025).', 'Volunteering')"
+                      />
                     </div>
                   </div>
                 </div>
+              </div>
+            </div>
 
-                <div class="accordion-item" [class.expanded]="expandedItems['certificate']">
-                  <button type="button" class="accordion-trigger" (click)="toggleItem('certificate')">
-                    <img src="assets/imbs-logo.png" alt="IMBS Logo" class="org-thumb" loading="lazy" />
-                    <span class="accordion-meta">
-                      <strong>Certificate of Appreciation</strong>
-                      <span>Secondary School Gonahena · Mar 2025</span>
-                    </span>
-                    <span class="chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="accordion-body" [@slideDown]="expandedItems['certificate'] ? 'expanded' : 'collapsed'">
-                    <p>Awarded for conducting an educational Robotics &amp; IoT Workshop supporting student STEM learning.</p>
-                    <img
-                      src="assets/imbs diploma csr Certificate of Appreciation.jpg"
-                      alt="Certificate of Appreciation"
-                      class="activity-thumb"
-                      loading="lazy"
-                      (click)="openImageGallery('volunteering', 4)"
-                    />
+            <!-- Column 2: Academic Milestones (Graduation, Transcript & A/L Results) -->
+            <div class="bento-card activity-group">
+              <div class="activity-group-head">
+                <div>
+                  <span class="card-kicker">Academic</span>
+                  <h3>Graduation &amp; Results</h3>
+                </div>
+                <span class="scroll-hint" aria-hidden="true">Scroll ↕</span>
+              </div>
+
+              <div class="activity-scroll-area">
+                <div class="accordion-list">
+                  <div class="accordion-item" [class.expanded]="expandedItems['graduation']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('graduation')">
+                      <img src="assets/imbs-logo.png" alt="IMBS Logo" class="org-thumb" loading="lazy" />
+                      <span class="accordion-meta">
+                        <strong>IMBS 20th Convocation — Diploma Award</strong>
+                        <span>Diploma in Business Management · 2025</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['graduation'] ? 'expanded' : 'collapsed'">
+                      <p>Conferred the Diploma in Business Management with Merit Pass (GPA 3.89 / 4.00) at the IMBS Green Campus 20th Convocation.</p>
+                      <div class="mini-carousel">
+                        <div class="carousel-track" [style.transform]="'translateX(-' + (carouselIndices['graduation'] * 100) + '%)'">
+                          <img
+                            src="assets/imbs-convocation-award.jpg"
+                            alt="IMBS 20th Convocation Diploma Award"
+                            class="thumb-top"
+                            loading="lazy"
+                            (click)="openLightbox('assets/imbs-convocation-award.jpg', 'IMBS 20th Convocation — Diploma Award 2025', 'Receiving the Diploma in Business Management award on stage at the 20th Convocation.', 'Academic')"
+                          />
+                          <img
+                            src="assets/imbs-graduation-portrait.jpg"
+                            alt="IMBS Graduation Portrait"
+                            class="thumb-portrait"
+                            loading="lazy"
+                            (click)="openLightbox('assets/imbs-graduation-portrait.jpg', 'Diploma Graduation Portrait', 'IMBS Green Campus 20th Convocation (2025).', 'Academic')"
+                          />
+                        </div>
+                        <button type="button" class="carousel-btn prev" (click)="previousImage('graduation')" *ngIf="carouselIndices['graduation'] > 0" aria-label="Previous graduation photo">‹</button>
+                        <button type="button" class="carousel-btn next" (click)="nextImage('graduation', 2)" *ngIf="carouselIndices['graduation'] < 1" aria-label="Next graduation photo">›</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="accordion-item" [class.expanded]="expandedItems['diploma']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('diploma')">
+                      <img src="assets/imbs-logo.png" alt="IMBS Logo" class="org-thumb" loading="lazy" />
+                      <span class="accordion-meta">
+                        <strong>Official Academic Transcript</strong>
+                        <span>IMBS / DLC · Merit Pass (GPA 3.89)</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['diploma'] ? 'expanded' : 'collapsed'">
+                      <p>SLQF Level 03 (30 Credits) — A+ in Management, HRM, Marketing Management, and Management Internship Project Report.</p>
+                      <img
+                        src="assets/imbs-official-transcript.jpg"
+                        alt="IMBS Official Academic Transcript"
+                        class="activity-thumb thumb-top"
+                        loading="lazy"
+                        (click)="openLightbox('assets/imbs-official-transcript.jpg', 'IMBS / DLC Official Academic Transcript', 'Diploma in Business Management · GPA 3.89 · Merit Pass (Issued Dec 2025).', 'Academic')"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="accordion-item" [class.expanded]="expandedItems['al']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('al')">
+                      <img src="assets/maliyadeva-logo.png" alt="Maliyadeva College Logo" class="org-thumb" loading="lazy" />
+                      <span class="accordion-meta">
+                        <strong>G.C.E. A/L Examination Results</strong>
+                        <span>Physical Science · Z-Score 1.3533</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['al'] ? 'expanded' : 'collapsed'">
+                      <p>Department of Examinations, Sri Lanka (2021/2022) — Physical Science stream: 2 Bs, 1 C · District Rank 298 · Island Rank 3840.</p>
+                      <img
+                        src="assets/al-results-2021.jpg"
+                        alt="G.C.E. A/L Examination Results Sheet"
+                        class="activity-thumb thumb-top"
+                        loading="lazy"
+                        (click)="openLightbox('assets/al-results-2021.jpg', 'G.C.E. (A/L) Examination Results — 2021 (2022)', 'Physical Science · Z-Score: 1.3533 · District Rank: 298 · Island Rank: 3840.', 'Academic')"
+                      />
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Academic Excellence -->
+            <!-- Column 3: Karate -->
             <div class="bento-card activity-group">
               <div class="activity-group-head">
-                <span class="card-kicker">Academic</span>
-                <h3>Diploma Transcript</h3>
-              </div>
-              <div class="accordion-list">
-                <div class="accordion-item" [class.expanded]="expandedItems['diploma']">
-                  <button type="button" class="accordion-trigger" (click)="toggleItem('diploma')">
-                    <img src="assets/imbs-logo.png" alt="IMBS Logo" class="org-thumb" loading="lazy" />
-                    <span class="accordion-meta">
-                      <strong>Diploma in Business Management</strong>
-                      <span>IMBS Green Campus · Merit Pass (3.89/4.00)</span>
-                    </span>
-                    <span class="chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="accordion-body" [@slideDown]="expandedItems['diploma'] ? 'expanded' : 'collapsed'">
-                    <p>Completed with a Merit Pass and GPA of 3.89 / 4.00 (Nov 2024 – Dec 2025).</p>
-                    <img
-                      src="assets/imbs diploma result transcript image to view.png"
-                      alt="IMBS Diploma Transcript"
-                      class="activity-thumb"
-                      loading="lazy"
-                      (click)="openImageGallery('diploma', 0)"
-                    />
-                  </div>
+                <div>
+                  <span class="card-kicker">Discipline</span>
+                  <h3>Shotokan Karate</h3>
                 </div>
+                <span class="scroll-hint" aria-hidden="true">Scroll ↕</span>
               </div>
-            </div>
 
-            <!-- Karate -->
-            <div class="bento-card activity-group">
-              <div class="activity-group-head">
-                <span class="card-kicker">Discipline</span>
-                <h3>Shotokan Karate</h3>
-              </div>
-              <div class="accordion-list">
-                <div class="accordion-item" [class.expanded]="expandedItems['karate1']">
-                  <button type="button" class="accordion-trigger" (click)="toggleItem('karate1')">
-                    <span class="accordion-meta">
-                      <strong>Best Eight — Certificate of Merit</strong>
-                      <span>3rd USKU Karate Championship 2016</span>
-                    </span>
-                    <span class="chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="accordion-body" [@slideDown]="expandedItems['karate1'] ? 'expanded' : 'collapsed'">
-                    <p>Achieved Best Eight at the 3rd USKU Karate Championship (Apr 2016, YMBA Kurunegala).</p>
-                    <img src="assets/Karate Championship.jpg" alt="Karate Championship Certificate" class="activity-thumb" loading="lazy" (click)="openImageGallery('karate', 0)" />
+              <div class="activity-scroll-area">
+                <div class="accordion-list">
+                  <div class="accordion-item" [class.expanded]="expandedItems['karate1']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('karate1')">
+                      <span class="accordion-meta">
+                        <strong>Best Eight — Certificate of Merit</strong>
+                        <span>3rd USKU Karate Championship 2016</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['karate1'] ? 'expanded' : 'collapsed'">
+                      <p>Achieved Best Eight at the 3rd USKU Karate Championship (Apr 2016, YMBA Kurunegala).</p>
+                      <img
+                        src="assets/Karate Championship.jpg"
+                        alt="Karate Championship Certificate"
+                        class="activity-thumb"
+                        loading="lazy"
+                        (click)="openLightbox('assets/Karate Championship.jpg', '3rd USKU Karate Championship 2016', 'Certificate of Merit — Best Eight (Universal Shotokan Karate Union of Sri Lanka).', 'Karate')"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                <div class="accordion-item" [class.expanded]="expandedItems['karate2']">
-                  <button type="button" class="accordion-trigger" (click)="toggleItem('karate2')">
-                    <span class="accordion-meta">
-                      <strong>Kata &amp; Kumite Seminar</strong>
-                      <span>Universal Shotokan Karate Union · 2016</span>
-                    </span>
-                    <span class="chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="accordion-body" [@slideDown]="expandedItems['karate2'] ? 'expanded' : 'collapsed'">
-                    <p>Completed Kata &amp; Kumite Seminar conducted by Hanshi Kenichi Fukamizu (Japan).</p>
-                    <img src="assets/karate and umithe seminar.jpg" alt="Karate Seminar Certificate" class="activity-thumb" loading="lazy" (click)="openImageGallery('karate', 1)" />
+                  <div class="accordion-item" [class.expanded]="expandedItems['karate2']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('karate2')">
+                      <span class="accordion-meta">
+                        <strong>Kata &amp; Kumite Seminar</strong>
+                        <span>Universal Shotokan Karate Union · 2016</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['karate2'] ? 'expanded' : 'collapsed'">
+                      <p>Completed Kata &amp; Kumite Seminar conducted by Hanshi Kenichi Fukamizu (Japan).</p>
+                      <img
+                        src="assets/karate and umithe seminar.jpg"
+                        alt="Karate Seminar Certificate"
+                        class="activity-thumb"
+                        loading="lazy"
+                        (click)="openLightbox('assets/karate and umithe seminar.jpg', 'Kata & Kumite Seminar (2016)', 'Conducted by Hanshi Kenichi Fukamizu (Japan) under USKU Sri Lanka.', 'Karate')"
+                      />
+                    </div>
                   </div>
-                </div>
 
-                <div class="accordion-item" [class.expanded]="expandedItems['karate3']">
-                  <button type="button" class="accordion-trigger" (click)="toggleItem('karate3')">
-                    <span class="accordion-meta">
-                      <strong>10th &amp; 9th Kyu Proficiency</strong>
-                      <span>USKU Sri Lanka · 2015 – 2016</span>
-                    </span>
-                    <span class="chevron" aria-hidden="true">⌄</span>
-                  </button>
-                  <div class="accordion-body" [@slideDown]="expandedItems['karate3'] ? 'expanded' : 'collapsed'">
-                    <p>Certified in 10th Kyu (Nov 2015) and promoted to 9th Kyu (Feb 2016) under USKU Sri Lanka, affiliated with USKU Japan.</p>
-                    <div class="dual-thumbs">
-                      <img src="assets/karate 10 th kyu.jpg" alt="10th Kyu Certificate" class="activity-thumb" loading="lazy" (click)="openImageGallery('karate', 2)" />
-                      <img src="assets/karate 9 th kyu.jpg" alt="9th Kyu Certificate" class="activity-thumb" loading="lazy" (click)="openImageGallery('karate', 3)" />
+                  <div class="accordion-item" [class.expanded]="expandedItems['karate3']">
+                    <button type="button" class="accordion-trigger" (click)="toggleItem('karate3')">
+                      <span class="accordion-meta">
+                        <strong>10th &amp; 9th Kyu Proficiency</strong>
+                        <span>USKU Sri Lanka · 2015 – 2016</span>
+                      </span>
+                      <span class="chevron" aria-hidden="true">⌄</span>
+                    </button>
+                    <div class="accordion-body" [@slideDown]="expandedItems['karate3'] ? 'expanded' : 'collapsed'">
+                      <p>Certified in 10th Kyu (Nov 2015) and promoted to 9th Kyu (Feb 2016) under USKU Sri Lanka, affiliated with USKU Japan.</p>
+                      <div class="dual-thumbs">
+                        <img
+                          src="assets/karate 10 th kyu.jpg"
+                          alt="10th Kyu Certificate"
+                          class="activity-thumb"
+                          loading="lazy"
+                          (click)="openLightbox('assets/karate 10 th kyu.jpg', '10th Kyu Proficiency Certificate', 'Shotokan Karate grading examination (Nov 2015).', 'Karate')"
+                        />
+                        <img
+                          src="assets/karate 9 th kyu.jpg"
+                          alt="9th Kyu Certificate"
+                          class="activity-thumb"
+                          loading="lazy"
+                          (click)="openLightbox('assets/karate 9 th kyu.jpg', '9th Kyu Proficiency Certificate', 'Shotokan Karate promotion grading (Feb 2016).', 'Karate')"
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -939,6 +1082,28 @@ interface SkillGroup {
           </div>
         </div>
       </section>
+
+      <!-- Shared macOS Lightbox for Awards, Graduation & Results -->
+      <dialog #homeLightbox class="home-lightbox" (click)="onLightboxBackdrop($event)" (close)="onLightboxClosed()">
+        <div class="lightbox-shell" *ngIf="activeLightbox as item">
+          <div class="mac-window-bar">
+            <div class="mac-dots" aria-hidden="true">
+              <span class="mac-dot red"></span>
+              <span class="mac-dot yellow"></span>
+              <span class="mac-dot green"></span>
+            </div>
+            <span class="mac-window-title">{{ item.category }} — {{ item.title }}</span>
+            <button type="button" class="lightbox-close" (click)="closeLightbox()" aria-label="Close preview">✕</button>
+          </div>
+          <div class="lightbox-stage">
+            <img [src]="item.src" [alt]="item.title" />
+          </div>
+          <div class="lightbox-caption">
+            <strong>{{ item.title }}</strong>
+            <p>{{ item.caption }}</p>
+          </div>
+        </div>
+      </dialog>
     </div>
   `,
   styles: [`
@@ -951,12 +1116,17 @@ interface SkillGroup {
       scroll-margin-top: 72px;
     }
 
+    .code-accent {
+      color: var(--accent-code);
+      font-weight: 600;
+    }
+
     /* ---------------- Hero macOS Window ---------------- */
     .hero {
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 92px 0 48px;
+      padding: 88px 0 44px;
     }
 
     .hero-shell {
@@ -964,7 +1134,7 @@ interface SkillGroup {
     }
 
     .hero-window {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
     }
 
@@ -981,13 +1151,17 @@ interface SkillGroup {
       color: var(--text-secondary);
     }
 
+    .lock-icon {
+      color: var(--accent-code);
+    }
+
     .hero-window-body {
       position: relative;
-      padding: 56px 56px 36px;
+      padding: 42px 48px 30px;
       display: flex;
       flex-direction: column;
-      gap: 36px;
-      background: radial-gradient(ellipse 85% 60% at 50% 0%, rgba(255, 255, 255, 0.045), transparent 70%);
+      gap: 28px;
+      background: radial-gradient(ellipse 85% 60% at 50% 0%, rgba(var(--code-rgb), 0.055), transparent 70%);
     }
 
     .hero-status-row {
@@ -1008,15 +1182,15 @@ interface SkillGroup {
       padding: 6px 13px;
       border-radius: 999px;
       background: var(--surface-subtle);
-      border: 1px solid var(--border-color);
+      border: 1px solid rgba(var(--code-rgb), 0.22);
     }
 
     .status-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--mac-green);
-      box-shadow: 0 0 10px rgba(40, 200, 64, 0.75);
+      background: var(--accent-code);
+      box-shadow: 0 0 10px rgba(var(--code-rgb), 0.9);
     }
 
     .hero-location-chip {
@@ -1025,38 +1199,57 @@ interface SkillGroup {
       color: var(--text-tertiary);
     }
 
+    .hero-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(250px, 0.72fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .hero-main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      min-width: 0;
+    }
+
     .hero-headline {
-      font-size: clamp(2.45rem, 6.2vw, 4.75rem);
+      font-size: clamp(2.35rem, 5.2vw, 4.15rem);
       font-weight: 600;
       letter-spacing: -0.04em;
       line-height: 1.04;
       color: var(--text-heading);
       text-shadow: var(--hero-text-glow);
-      margin: 4px 0 0;
+      margin: 0;
     }
 
     .hero-serif {
-      font-size: 1.08em;
+      font-size: 1.09em;
       font-weight: 400;
-      background: linear-gradient(180deg, var(--text-heading) 20%, var(--text-secondary) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      padding-right: 0.08em;
+      color: var(--accent-code);
+      text-shadow: var(--code-text-glow);
+      padding-right: 0.06em;
     }
 
-    .hero-lower {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 32px;
-      align-items: end;
-      padding-top: 8px;
-    }
-
-    .hero-actions-col {
+    .hero-intro {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 5px;
+      max-width: 560px;
+    }
+
+    .bio-lead {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-heading);
+      margin: 0;
+    }
+
+    .bio-sub {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      margin: 0;
+      line-height: 1.58;
     }
 
     .hero-buttons {
@@ -1076,7 +1269,7 @@ interface SkillGroup {
       padding: 10px 18px;
       border-radius: 999px;
       border: 1px solid transparent;
-      transition: transform 0.22s var(--ease-apple), background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.22s var(--ease-apple), background-color 0.22s ease, border-color 0.22s ease;
     }
 
     .btn:hover:not(:disabled) {
@@ -1102,6 +1295,7 @@ interface SkillGroup {
 
     .btn-glass:hover {
       background: var(--surface-pill-active);
+      border-color: rgba(var(--code-rgb), 0.45);
     }
 
     .btn-ghost {
@@ -1111,8 +1305,8 @@ interface SkillGroup {
     }
 
     .btn-ghost:hover {
-      color: var(--text-heading);
-      border-color: var(--border-strong);
+      color: var(--accent-code);
+      border-color: rgba(var(--code-rgb), 0.4);
     }
 
     .hero-metrics {
@@ -1135,79 +1329,89 @@ interface SkillGroup {
     }
 
     .metric-chip:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(var(--code-rgb), 0.45);
       background: var(--card-bg-hover);
       transform: translateY(-1px);
     }
 
     .metric-chip strong {
       font-family: var(--font-mono);
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-heading);
+      color: var(--accent-code);
     }
 
-    .hero-identity-card {
+    /* Prominent Studio Portrait Card */
+    .hero-portrait-col {
       display: flex;
-      align-items: flex-start;
-      gap: 16px;
-      padding: 16px;
-      border-radius: 16px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--specular-top);
+      justify-content: flex-end;
     }
 
-    .hero-avatar {
-      width: 78px;
-      height: 78px;
-      border-radius: 16px;
+    .hero-portrait-card {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #08080a;
+      border: 1px solid rgba(var(--code-rgb), 0.24);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), var(--specular-top);
+    }
+
+    .portrait-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.6;
+      overflow: hidden;
+      background: #060608;
+    }
+
+    .hero-portrait-img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      flex-shrink: 0;
-      border: 1px solid var(--border-strong);
+      object-position: center 14%;
+      display: block;
+      transition: transform 0.55s var(--ease-apple);
     }
 
-    .hero-bio {
+    .hero-portrait-card:hover .hero-portrait-img {
+      transform: scale(1.03);
+    }
+
+    .portrait-footer {
+      padding: 12px 14px;
+      background: rgba(18, 18, 22, 0.94);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      min-width: 0;
+      gap: 5px;
     }
 
-    .bio-lead {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-heading);
-      margin: 0;
-      line-height: 1.35;
-    }
-
-    .bio-sub {
+    .portrait-name {
       font-size: 0.8rem;
-      color: var(--text-secondary);
-      margin: 0;
-      line-height: 1.5;
+      font-weight: 600;
+      color: #f5f5f7;
+      letter-spacing: -0.01em;
     }
 
     .bio-links {
       display: flex;
-      gap: 14px;
-      margin-top: 4px;
+      gap: 12px;
     }
 
     .bio-links a {
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
       font-weight: 500;
-      color: var(--text-tertiary);
+      color: #98989f;
     }
 
     .bio-links a:hover {
-      color: var(--text-heading);
+      color: #80EF80;
     }
 
     .hero-scroll-cue {
       align-self: center;
-      margin-top: 8px;
+      margin-top: 4px;
       width: 36px;
       height: 36px;
       border-radius: 50%;
@@ -1221,8 +1425,8 @@ interface SkillGroup {
     }
 
     .hero-scroll-cue:hover {
-      color: var(--text-heading);
-      border-color: var(--border-strong);
+      color: var(--accent-code);
+      border-color: rgba(var(--code-rgb), 0.45);
       transform: translateY(3px);
     }
 
@@ -1249,7 +1453,7 @@ interface SkillGroup {
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--text-tertiary);
+      color: var(--accent-code);
       margin-bottom: 6px;
     }
 
@@ -1278,9 +1482,9 @@ interface SkillGroup {
     }
 
     .pill-tag.accent {
-      color: var(--text-heading);
-      border-color: var(--border-strong);
-      background: var(--surface-pill-active);
+      color: var(--accent-code);
+      border-color: rgba(var(--code-rgb), 0.32);
+      background: rgba(var(--code-rgb), 0.09);
     }
 
     /* ---------------- About Bento ---------------- */
@@ -1318,7 +1522,7 @@ interface SkillGroup {
     }
 
     .bento-media {
-      height: 200px;
+      height: 270px;
       overflow: hidden;
       border-bottom: 1px solid var(--border-color);
     }
@@ -1329,6 +1533,14 @@ interface SkillGroup {
       object-fit: cover;
       display: block;
       transition: transform 0.5s var(--ease-apple);
+    }
+
+    .media-focus {
+      object-position: center 22%;
+    }
+
+    .media-strengths {
+      object-position: center 10%;
     }
 
     .about-feature:hover .bento-media img {
@@ -1448,6 +1660,10 @@ interface SkillGroup {
       line-height: 1.5;
     }
 
+    .edu-note-spaced {
+      margin-top: 8px;
+    }
+
     .edu-tags {
       display: flex;
       flex-wrap: wrap;
@@ -1473,7 +1689,7 @@ interface SkillGroup {
     }
 
     .project-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(var(--code-rgb), 0.35);
       transform: translateY(-4px);
       box-shadow: var(--shadow-md), var(--specular-top);
     }
@@ -1509,7 +1725,7 @@ interface SkillGroup {
       font-size: 0.65rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-tertiary);
+      color: var(--accent-code);
     }
 
     .project-media {
@@ -1554,7 +1770,7 @@ interface SkillGroup {
       height: 28px;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(11, 11, 13, 0.65);
+      background: rgba(11, 11, 13, 0.68);
       color: #fff;
       font-size: 1.1rem;
       line-height: 1;
@@ -1591,7 +1807,7 @@ interface SkillGroup {
     }
 
     .c-dot.active {
-      background: #ffffff;
+      background: var(--accent-code);
       width: 14px;
       border-radius: 999px;
     }
@@ -1648,6 +1864,11 @@ interface SkillGroup {
       margin: 0;
     }
 
+    .skill-group .pill-tag:hover {
+      color: var(--accent-code);
+      border-color: rgba(var(--code-rgb), 0.4);
+    }
+
     /* ---------------- Awards ---------------- */
     .awards-grid {
       display: grid;
@@ -1667,57 +1888,72 @@ interface SkillGroup {
     }
 
     .award-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(var(--code-rgb), 0.35);
       transform: translateY(-3px);
     }
 
     .award-media {
-      height: 210px;
-      overflow: hidden;
+      position: relative;
+      width: 100%;
+      height: 270px;
+      padding: 0;
+      border: 0;
       border-bottom: 1px solid var(--border-color);
+      background: #07080b;
+      overflow: hidden;
+      display: block;
+      cursor: pointer;
     }
 
     .award-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 25%;
       display: block;
       transition: transform 0.5s var(--ease-apple);
+    }
+
+    .award-img-codearena {
+      object-position: center 62%;
+    }
+
+    .award-img-coderush {
+      object-position: center 18%;
+    }
+
+    .award-media-contain {
+      padding: 8px;
+      background: #06070a;
+    }
+
+    .award-media-contain img {
+      object-fit: contain;
     }
 
     .award-card:hover .award-media img {
       transform: scale(1.03);
     }
 
-    .award-trophy-stage {
-      height: 210px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      border-bottom: 1px solid var(--border-color);
-      background: radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.08), transparent 70%);
+    .zoom-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(11, 11, 13, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #80EF80;
+      font-size: 0.78rem;
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.2s ease;
     }
 
-    .award-monogram {
-      font-size: 4.5rem;
-      line-height: 1;
-      color: var(--text-heading);
-      text-shadow: var(--hero-text-glow);
-    }
-
-    .award-org-pill {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-tertiary);
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--surface-subtle);
+    .award-card:hover .zoom-chip {
+      opacity: 1;
     }
 
     .award-body {
@@ -1732,9 +1968,10 @@ interface SkillGroup {
     }
 
     .award-rank {
+      font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 600;
-      color: var(--accent-warm);
+      color: var(--accent-code);
       letter-spacing: 0.02em;
     }
 
@@ -1749,20 +1986,30 @@ interface SkillGroup {
       line-height: 1.55;
     }
 
-    /* ---------------- Activities ---------------- */
+    /* ---------------- Activities: Uniform Fixed-Height Scrollable Columns ---------------- */
     .activities-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
-      align-items: start;
     }
 
     .activity-group {
-      padding: 22px;
+      height: 520px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 20px 18px 16px;
     }
 
     .activity-group-head {
-      margin-bottom: 14px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+      flex-shrink: 0;
     }
 
     .activity-group-head h3 {
@@ -1770,10 +2017,40 @@ interface SkillGroup {
       margin: 0;
     }
 
+    .scroll-hint {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      color: var(--text-tertiary);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-subtle);
+      white-space: nowrap;
+    }
+
+    .activity-scroll-area {
+      flex: 1;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 6px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(var(--code-rgb), 0.35) transparent;
+    }
+
+    .activity-scroll-area::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .activity-scroll-area::-webkit-scrollbar-thumb {
+      background: rgba(var(--code-rgb), 0.32);
+      border-radius: 999px;
+    }
+
     .accordion-list {
       display: flex;
       flex-direction: column;
       gap: 10px;
+      padding-bottom: 6px;
     }
 
     .accordion-item {
@@ -1813,19 +2090,19 @@ interface SkillGroup {
     }
 
     .accordion-meta strong {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       line-height: 1.3;
     }
 
     .accordion-meta span {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--text-tertiary);
     }
 
     .chevron {
       font-size: 1rem;
-      color: var(--text-tertiary);
+      color: var(--accent-code);
       transition: transform 0.25s var(--ease-apple);
     }
 
@@ -1834,7 +2111,7 @@ interface SkillGroup {
     }
 
     .accordion-body p {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-secondary);
       line-height: 1.55;
       margin: 0 0 10px;
@@ -1842,12 +2119,25 @@ interface SkillGroup {
 
     .activity-thumb {
       width: 100%;
-      height: 150px;
+      height: 165px;
       object-fit: cover;
       border-radius: 10px;
       border: 1px solid var(--border-color);
       cursor: pointer;
       display: block;
+      transition: opacity 0.2s ease;
+    }
+
+    .activity-thumb:hover {
+      opacity: 0.92;
+    }
+
+    .thumb-top {
+      object-position: center top;
+    }
+
+    .thumb-portrait {
+      object-position: center 14%;
     }
 
     .dual-thumbs {
@@ -1857,12 +2147,12 @@ interface SkillGroup {
     }
 
     .dual-thumbs .activity-thumb {
-      height: 110px;
+      height: 112px;
     }
 
     .mini-carousel {
       position: relative;
-      height: 160px;
+      height: 175px;
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid var(--border-color);
@@ -1925,7 +2215,7 @@ interface SkillGroup {
     .form-input:focus,
     .form-textarea:focus {
       outline: none;
-      border-color: var(--border-strong);
+      border-color: rgba(var(--code-rgb), 0.5);
       background: var(--card-bg-hover);
     }
 
@@ -1951,9 +2241,9 @@ interface SkillGroup {
     }
 
     .feedback.success {
-      background: rgba(40, 200, 64, 0.12);
-      color: #4ade80;
-      border: 1px solid rgba(40, 200, 64, 0.3);
+      background: rgba(var(--code-rgb), 0.12);
+      color: var(--accent-code);
+      border: 1px solid rgba(var(--code-rgb), 0.32);
     }
 
     .feedback.error {
@@ -1982,7 +2272,7 @@ interface SkillGroup {
     }
 
     a.contact-tile:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(var(--code-rgb), 0.42);
       background: var(--card-bg-hover);
       transform: translateY(-2px);
     }
@@ -1992,7 +2282,7 @@ interface SkillGroup {
       font-size: 0.66rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--text-tertiary);
+      color: var(--accent-code);
     }
 
     .contact-tile strong {
@@ -2011,19 +2301,89 @@ interface SkillGroup {
     }
 
     .resume-tile {
-      border-color: var(--border-strong);
+      border-color: rgba(var(--code-rgb), 0.32);
       background: var(--surface-pill);
+    }
+
+    /* ---------------- Shared macOS Photo Lightbox ---------------- */
+    .home-lightbox {
+      width: min(920px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      margin: auto;
+      padding: 0;
+      border: 1px solid var(--window-border);
+      border-radius: 20px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      box-shadow: var(--window-shadow);
+      overflow: hidden;
+    }
+
+    .home-lightbox::backdrop {
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    .lightbox-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--surface-subtle);
+      color: var(--text-heading);
+      font-size: 0.78rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-stage {
+      background: #060709;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+    }
+
+    .lightbox-stage img {
+      max-width: 100%;
+      max-height: 70dvh;
+      object-fit: contain;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .lightbox-caption {
+      padding: 14px 20px 18px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .lightbox-caption strong {
+      font-size: 0.92rem;
+      color: var(--text-heading);
+    }
+
+    .lightbox-caption p {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin: 0;
     }
 
     /* ---------------- Responsive ---------------- */
     @media (max-width: 1024px) {
       .hero-window-body {
-        padding: 40px 32px 28px;
+        padding: 34px 28px 24px;
       }
 
-      .hero-lower {
+      .hero-split {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 28px;
+      }
+
+      .hero-portrait-col {
+        justify-content: flex-start;
       }
 
       .projects-grid,
@@ -2043,13 +2403,17 @@ interface SkillGroup {
       }
 
       .hero {
-        padding: 80px 0 32px;
+        padding: 78px 0 32px;
         min-height: auto;
       }
 
       .hero-window-body {
-        padding: 28px 20px 22px;
-        gap: 24px;
+        padding: 24px 18px 20px;
+        gap: 22px;
+      }
+
+      .hero-portrait-col {
+        justify-content: center;
       }
 
       .about-bento,
@@ -2062,6 +2426,10 @@ interface SkillGroup {
         grid-template-columns: 1fr;
       }
 
+      .activity-group {
+        height: 440px;
+      }
+
       .meta-divider {
         display: none;
       }
@@ -2070,15 +2438,15 @@ interface SkillGroup {
         flex-direction: column;
         gap: 2px;
       }
-
-      .hero-identity-card {
-        flex-direction: column;
-      }
     }
   `]
 })
-export class HomeComponent {
+export class HomeComponent implements OnDestroy {
+  @ViewChild('homeLightbox') homeLightbox!: ElementRef<HTMLDialogElement>;
+
   showMoreProjects = false;
+  activeLightbox: LightboxPhoto | null = null;
+  private previousOverflow = '';
 
   readonly skillGroups: SkillGroup[] = [
     {
@@ -2115,15 +2483,18 @@ export class HomeComponent {
 
   carouselIndices: { [key: string]: number } = {
     csr: 0,
-    libreum: 0
+    libreum: 0,
+    graduation: 0
   };
 
   expandedItems: { [key: string]: boolean } = {
-    coordinator: false,
+    coordinator: true,
     csr: false,
     certificate: false,
+    graduation: true,
     diploma: false,
-    karate1: false,
+    al: false,
+    karate1: true,
     karate2: false,
     karate3: false
   };
@@ -2148,27 +2519,32 @@ export class HomeComponent {
     this.expandedItems[itemKey] = !this.expandedItems[itemKey];
   }
 
-  openImageGallery(category: string, index: number) {
-    const images: { [key: string]: string[] } = {
-      volunteering: [
-        'assets/volunteering company coordinator for axinom at career fare .jpeg',
-        'assets/Volunteering imbs csr image 1.jpeg',
-        'assets/Volunteering imbs csr image 2.jpeg',
-        'assets/Volunteering imbs csr image 3.jpg',
-        'assets/imbs diploma csr Certificate of Appreciation.jpg'
-      ],
-      diploma: ['assets/imbs diploma result transcript image to view.png'],
-      karate: [
-        'assets/Karate Championship.jpg',
-        'assets/karate and umithe seminar.jpg',
-        'assets/karate 10 th kyu.jpg',
-        'assets/karate 9 th kyu.jpg'
-      ]
-    };
+  openLightbox(src: string, title: string, caption: string, category: string) {
+    this.activeLightbox = { src, title, caption, category };
+    this.previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => {
+      if (this.homeLightbox?.nativeElement && !this.homeLightbox.nativeElement.open) {
+        this.homeLightbox.nativeElement.showModal();
+      }
+    });
+  }
 
-    if (images[category] && images[category][index]) {
-      window.open(images[category][index], '_blank', 'noopener,noreferrer');
+  closeLightbox() {
+    if (this.homeLightbox?.nativeElement.open) {
+      this.homeLightbox.nativeElement.close();
     }
+  }
+
+  onLightboxBackdrop(event: MouseEvent) {
+    if (event.target === this.homeLightbox?.nativeElement) {
+      this.closeLightbox();
+    }
+  }
+
+  onLightboxClosed() {
+    this.activeLightbox = null;
+    document.body.style.overflow = this.previousOverflow;
   }
 
   scrollTo(sectionId: string, event?: Event) {
@@ -2224,5 +2600,14 @@ export class HomeComponent {
         }, 5000);
       }
     });
+  }
+
+  ngOnDestroy() {
+    if (this.homeLightbox?.nativeElement.open) {
+      this.homeLightbox.nativeElement.close();
+    }
+    if (this.activeLightbox) {
+      document.body.style.overflow = this.previousOverflow;
+    }
   }
 }
