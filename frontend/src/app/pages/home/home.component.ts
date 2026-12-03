@@ -66,8 +66,7 @@ import { ProfessionalExperienceComponent } from '../../components/professional-e
               <a href="#contact" class="btn btn-secondary" (click)="scrollTo('contact')">
                 <span>Get In Touch</span>
               </a>
-              <!-- Verification pending: the current CV PDF predates the Agrithmics role (metadata title "intern-SE CV"). Replace once updated. -->
-              <a href="assets/cv/Kalana_Warnakulasooriya_CV.pdf" download class="btn btn-cv">
+              <a href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612" download="Kalana_Warnakulasooriya_CV.pdf" class="btn btn-cv">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
@@ -108,7 +107,7 @@ import { ProfessionalExperienceComponent } from '../../components/professional-e
             <p class="about-text">
               I'm an Associate Software Engineer at Agrithmics (Cultive8) and an IT & Management undergraduate at University of Moratuwa.
               My primary work centers on engineering core modules for the Lankem Enterprise Resource Planning (ERP) system using .NET, Clean Architecture, RabbitMQ, Dapper, SQL Server, and React.
-              I also handle on-site field deployments and user training across plantation estates (SLSPC), alongside contributing to fleet management (CTG), production (Ispahani), and reporting (Browns Agri) systems.
+              I also handle on-site field deployments and user training across plantation estates (SLSPC), alongside contributing to production (Ispahani) and reporting (Browns Agri) systems.
             </p>
             <div class="about-highlights">
               <div class="highlight-item">

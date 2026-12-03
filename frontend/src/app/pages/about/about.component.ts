@@ -41,7 +41,7 @@ import { RouterLink } from '@angular/router';
               <p class="hero-description">
                 Associate Software Engineer at Agrithmics (Cultive8) and IT & Management undergraduate at University of Moratuwa.
                 Specialized in enterprise software engineering with .NET, Clean Architecture, RabbitMQ, Dapper, SQL Server, and React, focusing on core modules for the Lankem ERP system.
-                Experienced in on-site field deployments and user training for plantation corporations (SLSPC), as well as contributing to fleet management (CTG), production (Ispahani), and reporting (Browns Agri) systems.
+                Experienced in on-site field deployments and user training for plantation corporations (SLSPC), as well as contributing to production (Ispahani) and reporting (Browns Agri) systems.
               </p>
             </div>
           </div>

@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { AfterViewInit, Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 
 type PhotoCategory = 'Workplace' | 'Field' | 'Milestone';
-type HighlightIcon = 'erp' | 'fleet' | 'plantation' | 'reporting' | 'production';
+type HighlightIcon = 'erp' | 'plantation' | 'reporting' | 'production';
 
 interface ExperiencePhoto {
   title: string;
@@ -118,14 +118,6 @@ export class ProfessionalExperienceComponent implements AfterViewInit, OnDestroy
   };
 
   readonly secondaryProjects: ProjectHighlight[] = [
-    {
-      client: 'CTG',
-      title: 'Fleet Management System',
-      description: 'Contributed module development, vehicle tracking features, and bug fixes to an enterprise fleet management platform.',
-      tags: ['Fleet operations', 'Web application', 'Bug fixing'],
-      icon: 'fleet',
-      tier: 'client'
-    },
     {
       client: 'Ispahani',
       title: 'Production Systems',
