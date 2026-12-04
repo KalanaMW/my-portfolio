@@ -3,6 +3,7 @@ import {
   Component,
   ElementRef,
   HostListener,
+  NgZone,
   OnDestroy,
   OnInit,
   QueryList,
@@ -10,6 +11,7 @@ import {
   ViewChildren
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Subscription } from 'rxjs';
 import { ThemeService } from '../../services/theme.service';
 import { UiService } from '../../services/ui.service';
 
@@ -41,6 +43,7 @@ interface NavItem {
               class="nav-indicator"
               [class.ready]="indicatorReady"
               [class.animate]="indicatorAnimate"
+              [style.--indicator-duration]="indicatorDuration + 'ms'"
               [style.transform]="'translate3d(' + indicatorLeft + 'px, 0, 0)'"
               [style.width.px]="indicatorWidth"
               aria-hidden="true"
@@ -283,10 +286,9 @@ interface NavItem {
     }
 
     .nav-indicator.animate {
-      transition:
-        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
-        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        opacity 0.22s ease;
+      transition-property: transform, width, opacity;
+      transition-duration: var(--indicator-duration, 650ms), var(--indicator-duration, 650ms), 240ms;
+      transition-timing-function: cubic-bezier(0.45, 0, 0.35, 1), cubic-bezier(0.45, 0, 0.35, 1), ease;
     }
 
     .nav-indicator::before {
@@ -313,7 +315,7 @@ interface NavItem {
       padding: 6px 11px;
       border-radius: 999px;
       white-space: nowrap;
-      transition: color 0.26s var(--ease-apple);
+      transition: color 0.42s cubic-bezier(0.45, 0, 0.35, 1);
     }
 
     .nav-link:hover {
@@ -578,46 +580,88 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
 
   indicatorLeft = 0;
   indicatorWidth = 0;
+  indicatorDuration = 650;
   indicatorReady = false;
   indicatorAnimate = false;
 
-  private themeSubscription?: { unsubscribe(): void };
+  private subscriptions = new Subscription();
   private isProgrammaticScroll = false;
   private scrollRafPending = false;
   private resizeObserver?: ResizeObserver;
+  private lastPillWidth = 0;
+  private initRaf?: number;
+  private enableAnimTimer?: ReturnType<typeof setTimeout>;
+
+  private readonly sectionToNavMap: Record<string, string> = {
+    github: 'projects',
+    references: 'activities'
+  };
 
   constructor(
     private themeService: ThemeService,
-    private uiService: UiService
+    private uiService: UiService,
+    private ngZone: NgZone
   ) {}
 
   ngOnInit() {
-    this.themeSubscription = this.themeService.darkMode$.subscribe(
-      isDark => (this.isDarkMode = isDark)
+    this.subscriptions.add(
+      this.themeService.darkMode$.subscribe(isDark => (this.isDarkMode = isDark))
     );
+
+    this.subscriptions.add(
+      this.uiService.programmaticNav$.subscribe(nav => {
+        if (nav) {
+          this.isProgrammaticScroll = true;
+          const mappedId = this.sectionToNavMap[nav.sectionId] ?? nav.sectionId;
+          const glideDuration = Math.round(
+            Math.min(1250, Math.max(620, nav.duration * 0.96))
+          );
+          if (this.navItems.some(item => item.id === mappedId)) {
+            this.setActiveSection(mappedId, glideDuration);
+          }
+        } else {
+          this.isProgrammaticScroll = false;
+          this.updateScrollState();
+        }
+      })
+    );
+
     this.updateScrollState();
   }
 
   ngAfterViewInit() {
-    // Measure once layout & fonts settle so the indicator starts cleanly with no initial jump
-    requestAnimationFrame(() => {
-      this.syncIndicator(false);
-      requestAnimationFrame(() => {
-        this.indicatorAnimate = true;
-      });
+    // Measure initial active tab without sliding in from x=0, then enable smooth glides
+    this.initRaf = requestAnimationFrame(() => {
+      this.initRaf = undefined;
+      this.measureIndicator();
+      if (this.navPill?.nativeElement) {
+        this.lastPillWidth = this.navPill.nativeElement.getBoundingClientRect().width;
+      }
+      this.scheduleEnableAnimation();
     });
 
     if (typeof ResizeObserver !== 'undefined' && this.navPill?.nativeElement) {
-      this.resizeObserver = new ResizeObserver(() => this.syncIndicator(false));
+      this.resizeObserver = new ResizeObserver(entries => {
+        const width = entries[0]?.contentRect?.width ?? 0;
+        if (this.lastPillWidth > 0 && Math.abs(width - this.lastPillWidth) < 1) {
+          return;
+        }
+        this.lastPillWidth = width;
+        this.ngZone.run(() => this.repositionForLayout());
+      });
       this.resizeObserver.observe(this.navPill.nativeElement);
     }
 
-    document.fonts?.ready?.then(() => this.syncIndicator(false));
+    document.fonts?.ready?.then(() => {
+      this.ngZone.run(() => this.repositionForLayout());
+    });
   }
 
   ngOnDestroy() {
-    this.themeSubscription?.unsubscribe();
+    this.subscriptions.unsubscribe();
     this.resizeObserver?.disconnect();
+    if (this.initRaf !== undefined) cancelAnimationFrame(this.initRaf);
+    if (this.enableAnimTimer) clearTimeout(this.enableAnimTimer);
   }
 
   @HostListener('window:scroll')
@@ -635,7 +679,7 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
     if (window.innerWidth > 1180 && this.isMenuOpen) {
       this.closeMenu();
     }
-    this.syncIndicator(false);
+    this.repositionForLayout();
   }
 
   @HostListener('document:keydown.escape')
@@ -655,14 +699,11 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
     event?.preventDefault();
     this.closeMenu();
 
-    // Lock scroll-spy while gliding directly to the clicked target so the bar glides smoothly in one sweep
-    this.isProgrammaticScroll = true;
-    this.setActiveSection(sectionId);
-
-    this.uiService.scrollToSection(sectionId, () => {
-      this.isProgrammaticScroll = false;
-      this.updateScrollState();
-    });
+    const duration = this.uiService.scrollToSection(sectionId);
+    // If already aligned with target (duration === 0), still glide indicator if tab differed
+    if (duration === 0) {
+      this.setActiveSection(sectionId);
+    }
   }
 
   toggleTheme() {
@@ -674,39 +715,79 @@ export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
     this.uiService.openSpotlight();
   }
 
-  private setActiveSection(sectionId: string) {
+  private setActiveSection(sectionId: string, preferredDurationMs?: number) {
     if (this.activeSection !== sectionId) {
       this.activeSection = sectionId;
-      this.syncIndicator(true);
+      this.syncIndicator(preferredDurationMs);
     }
   }
 
-  private syncIndicator(animate: boolean) {
+  private getActiveNavElement(): HTMLAnchorElement | null {
     const links = this.navLinkEls?.toArray();
-    if (!links?.length) return;
-
+    if (!links?.length) return null;
     const target = links.find(
       ref => ref.nativeElement.getAttribute('data-section') === this.activeSection
     );
-    if (!target) return;
+    const el = target?.nativeElement ?? null;
+    return el && el.offsetWidth > 0 ? el : null;
+  }
 
-    const el = target.nativeElement;
-    if (el.offsetWidth === 0) return;
+  private measureIndicator() {
+    const el = this.getActiveNavElement();
+    if (!el) return;
+    this.indicatorLeft = el.offsetLeft;
+    this.indicatorWidth = el.offsetWidth;
+    this.indicatorReady = true;
+  }
 
-    if (!animate) {
-      const prev = this.indicatorAnimate;
-      this.indicatorAnimate = false;
-      this.indicatorLeft = el.offsetLeft;
-      this.indicatorWidth = el.offsetWidth;
-      this.indicatorReady = true;
-      requestAnimationFrame(() => {
-        this.indicatorAnimate = prev;
-      });
-    } else {
-      this.indicatorLeft = el.offsetLeft;
-      this.indicatorWidth = el.offsetWidth;
-      this.indicatorReady = true;
+  private scheduleEnableAnimation() {
+    if (this.enableAnimTimer) {
+      clearTimeout(this.enableAnimTimer);
     }
+    this.enableAnimTimer = setTimeout(() => {
+      this.enableAnimTimer = undefined;
+      this.indicatorAnimate = true;
+    }, 60);
+  }
+
+  private repositionForLayout() {
+    if (this.isProgrammaticScroll) return;
+    const el = this.getActiveNavElement();
+    if (!el) return;
+    const nextLeft = el.offsetLeft;
+    const nextWidth = el.offsetWidth;
+    if (this.indicatorReady && nextLeft === this.indicatorLeft && nextWidth === this.indicatorWidth) {
+      return;
+    }
+    this.indicatorAnimate = false;
+    this.indicatorLeft = nextLeft;
+    this.indicatorWidth = nextWidth;
+    this.indicatorReady = true;
+    this.scheduleEnableAnimation();
+  }
+
+  private syncIndicator(preferredDurationMs?: number) {
+    const el = this.getActiveNavElement();
+    if (!el) return;
+
+    if (this.enableAnimTimer) {
+      clearTimeout(this.enableAnimTimer);
+      this.enableAnimTimer = undefined;
+    }
+
+    const targetLeft = el.offsetLeft;
+    const targetWidth = el.offsetWidth;
+    const travelPx = Math.abs(targetLeft - this.indicatorLeft);
+
+    this.indicatorAnimate = true;
+    this.indicatorDuration =
+      preferredDurationMs !== undefined
+        ? preferredDurationMs
+        : Math.round(Math.min(820, Math.max(540, 460 + travelPx * 0.95)));
+
+    this.indicatorLeft = targetLeft;
+    this.indicatorWidth = targetWidth;
+    this.indicatorReady = true;
   }
 
   private updateScrollState() {

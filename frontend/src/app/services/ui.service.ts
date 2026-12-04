@@ -1,6 +1,11 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, NgZone } from '@angular/core';
+import { BehaviorSubject, Subject } from 'rxjs';
 import { CONTACT_EMAIL } from '../data/socials.data';
+
+export interface ScrollNavEvent {
+  sectionId: string;
+  duration: number;
+}
 
 @Injectable({
   providedIn: 'root'
@@ -12,9 +17,14 @@ export class UiService {
   private toastMessage = new BehaviorSubject<string | null>(null);
   readonly toastMessage$ = this.toastMessage.asObservable();
 
+  private programmaticNav = new Subject<ScrollNavEvent | null>();
+  readonly programmaticNav$ = this.programmaticNav.asObservable();
+
   private toastTimer?: ReturnType<typeof setTimeout>;
   private activeScrollRaf?: number;
   private cancelListeners?: () => void;
+
+  constructor(private ngZone: NgZone) {}
 
   openSpotlight() {
     this.spotlightOpen.next(true);
@@ -66,14 +76,16 @@ export class UiService {
   }
 
   /**
-   * Custom 60/120fps eased smooth scroll that feels buttery in Safari & Chrome
-   * without fighting CSS scroll-behavior, and cancels immediately on user input.
+   * Custom 60/120fps eased smooth scroll running outside NgZone for buttery-smooth
+   * frames in Chrome & Safari. Short jumps stay short and gentle; longer jumps
+   * scroll briskly yet visibly across intermediate sections without flashing.
+   * Returns the scroll duration in ms so the navbar indicator can glide in sync.
    */
-  scrollToSection(sectionId: string, onComplete?: () => void) {
+  scrollToSection(sectionId: string, onComplete?: () => void): number {
     const element = document.getElementById(sectionId);
     if (!element) {
       onComplete?.();
-      return;
+      return 0;
     }
 
     this.cancelSmoothScroll();
@@ -86,50 +98,74 @@ export class UiService {
       Math.max(0, Math.round(element.getBoundingClientRect().top + startY - headerOffset))
     );
     const distance = targetY - startY;
+    const absDistance = Math.abs(distance);
 
-    const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || Math.abs(distance) < 4) {
+    if (absDistance < 2) {
       window.scrollTo(0, targetY);
+      this.programmaticNav.next(null);
       onComplete?.();
-      return;
+      return 0;
     }
 
-    // Scale duration proportionally with distance (420ms - 820ms) for consistent Apple feel
-    const duration = Math.min(820, Math.max(420, Math.abs(distance) * 0.34));
-    const startTime = performance.now();
+    // Sub-linear duration curve:
+    // ~400px -> ~470ms, ~900px -> ~585ms, ~2600px -> ~825ms, ~4600px -> ~1020ms, ~7800px -> ~1255ms
+    // Short distances finish softly & quickly; long distances sweep faster while still smoothly scrolling.
+    const duration = Math.round(Math.min(1300, Math.max(420, 240 + Math.sqrt(absDistance) * 11.5)));
 
-    // Smooth quintic ease-in-out
-    const easeInOutQuint = (t: number) =>
-      t < 0.5 ? 16 * t * t * t * t * t : 1 - Math.pow(-2 * t + 2, 5) / 2;
+    // Notify header so the navbar green bar glides in sync even when triggered from Spotlight/Footer/Hero
+    this.programmaticNav.next({ sectionId, duration });
+
+    // Smooth cubic ease-in-out: gentle start, steady readable mid-scroll (1.5x peak vs 3.1x quintic flash), soft landing
+    const easeInOutCubic = (t: number) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const finish = () => {
+      this.activeScrollRaf = undefined;
+      this.cancelListeners?.();
+      this.cancelListeners = undefined;
+      this.ngZone.run(() => {
+        this.programmaticNav.next(null);
+        onComplete?.();
+      });
+    };
 
     const abortOnUserInput = () => {
       this.cancelSmoothScroll();
-      onComplete?.();
-    };
-
-    window.addEventListener('wheel', abortOnUserInput, { passive: true, once: true });
-    window.addEventListener('touchstart', abortOnUserInput, { passive: true, once: true });
-    this.cancelListeners = () => {
-      window.removeEventListener('wheel', abortOnUserInput);
-      window.removeEventListener('touchstart', abortOnUserInput);
-    };
-
-    const step = (now: number) => {
-      const elapsed = now - startTime;
-      const progress = Math.min(1, elapsed / duration);
-      const currentY = startY + distance * easeInOutQuint(progress);
-      window.scrollTo(0, currentY);
-
-      if (progress < 1) {
-        this.activeScrollRaf = requestAnimationFrame(step);
-      } else {
-        this.activeScrollRaf = undefined;
-        this.cancelListeners?.();
-        this.cancelListeners = undefined;
+      this.ngZone.run(() => {
+        this.programmaticNav.next(null);
         onComplete?.();
-      }
+      });
     };
 
-    this.activeScrollRaf = requestAnimationFrame(step);
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('wheel', abortOnUserInput, { passive: true, once: true });
+      window.addEventListener('touchstart', abortOnUserInput, { passive: true, once: true });
+      this.cancelListeners = () => {
+        window.removeEventListener('wheel', abortOnUserInput);
+        window.removeEventListener('touchstart', abortOnUserInput);
+      };
+
+      let startTime: number | null = null;
+
+      const step = (now: number) => {
+        if (startTime === null) {
+          startTime = now;
+        }
+        const elapsed = Math.max(0, now - startTime);
+        const progress = Math.min(1, elapsed / duration);
+        const nextY = progress < 1 ? startY + distance * easeInOutCubic(progress) : targetY;
+        window.scrollTo(0, nextY);
+
+        if (progress < 1) {
+          this.activeScrollRaf = requestAnimationFrame(step);
+        } else {
+          finish();
+        }
+      };
+
+      this.activeScrollRaf = requestAnimationFrame(step);
+    });
+
+    return duration;
   }
 }
