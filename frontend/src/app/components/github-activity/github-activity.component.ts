@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {
-  ContributionDay,
   GitHubRepo,
   GitHubService,
   GitHubUser
@@ -23,10 +22,10 @@ interface LanguageStat {
         <div class="apple-section-head">
           <span class="apple-eyebrow">Open Source &amp; Code</span>
           <h2 id="github-title" class="apple-section-title">
-            GitHub <span class="serif-italic">Activity</span>
+            GitHub <span class="serif-italic">Repositories</span>
           </h2>
           <p class="apple-section-subtitle">
-            Live telemetry, contribution cadence, and recently updated public repositories from &#64;KalanaMW.
+            Public personal and academic codebases from &#64;KalanaMW — primary enterprise ERP work is hosted privately on Azure DevOps.
           </p>
         </div>
 
@@ -37,7 +36,7 @@ interface LanguageStat {
               <span class="mac-dot yellow"></span>
               <span class="mac-dot green"></span>
             </div>
-            <span class="mac-window-title">github.com/KalanaMW — live telemetry</span>
+            <span class="mac-window-title">github.com/KalanaMW — public repositories</span>
             <a
               href="https://github.com/KalanaMW"
               target="_blank"
@@ -53,7 +52,7 @@ interface LanguageStat {
             <div class="gh-header-row">
               <div class="gh-identity">
                 <span class="gh-handle">&#64;KalanaMW</span>
-                <p>Full-Stack &amp; Enterprise Software Repositories</p>
+                <p>Full-Stack Projects &amp; Personal Repositories</p>
               </div>
               <div class="gh-stats">
                 <div class="gh-stat">
@@ -61,8 +60,8 @@ interface LanguageStat {
                   <span>Public Repos</span>
                 </div>
                 <div class="gh-stat">
-                  <strong>{{ totalContributions !== null ? totalContributions : '84+ PRs' }}</strong>
-                  <span>{{ totalContributions !== null ? 'Contributions (1y)' : 'Enterprise PRs' }}</span>
+                  <strong>84+</strong>
+                  <span>Enterprise PRs</span>
                 </div>
                 <div class="gh-stat">
                   <strong>{{ topLanguages.length ? topLanguages[0].name : 'TypeScript' }}</strong>
@@ -71,42 +70,10 @@ interface LanguageStat {
               </div>
             </div>
 
-            <!-- 52-Week #80EF80 Contribution Heatmap -->
-            <div class="heatmap-panel" *ngIf="weeks.length > 0">
-              <div class="heatmap-head">
-                <span class="panel-label">Contribution Graph · Past 12 Months</span>
-                <div class="heatmap-legend" aria-hidden="true">
-                  <span>Less</span>
-                  <i class="cell lvl-0"></i>
-                  <i class="cell lvl-1"></i>
-                  <i class="cell lvl-2"></i>
-                  <i class="cell lvl-3"></i>
-                  <i class="cell lvl-4"></i>
-                  <span>More</span>
-                </div>
-              </div>
-              <div class="heatmap-scroll">
-                <div class="heatmap-grid" role="img" [attr.aria-label]="'GitHub contribution graph with ' + (totalContributions ?? 0) + ' contributions in the last year'">
-                  <div class="heatmap-week" *ngFor="let week of weeks">
-                    <span
-                      *ngFor="let day of week"
-                      class="cell"
-                      [class.lvl-0]="day.level === 0"
-                      [class.lvl-1]="day.level === 1"
-                      [class.lvl-2]="day.level === 2"
-                      [class.lvl-3]="day.level === 3"
-                      [class.lvl-4]="day.level === 4"
-                      [title]="day.date + ': ' + day.count + ' contribution' + (day.count === 1 ? '' : 's')"
-                    ></span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
             <!-- Top Languages Bar -->
             <div class="lang-panel" *ngIf="topLanguages.length > 0">
               <div class="lang-head">
-                <span class="panel-label">Repository Languages</span>
+                <span class="panel-label">Public Repository Languages</span>
                 <div class="lang-pills">
                   <span class="lang-pill" *ngFor="let lang of topLanguages; let idx = index">
                     <i class="lang-dot" [style.opacity]="1 - idx * 0.16"></i>
@@ -126,7 +93,7 @@ interface LanguageStat {
             <!-- Live Public Repos Grid -->
             <div class="repos-block">
               <div class="repos-head">
-                <span class="panel-label">Recent Public Repositories</span>
+                <span class="panel-label">Recently Updated Repositories</span>
                 <a
                   href="https://github.com/KalanaMW?tab=repositories"
                   target="_blank"
@@ -269,65 +236,6 @@ interface LanguageStat {
       letter-spacing: 0.09em;
       color: var(--text-tertiary);
     }
-
-    /* Heatmap */
-    .heatmap-panel {
-      padding: 18px 20px;
-      border-radius: 16px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border-color);
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .heatmap-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .heatmap-legend {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      color: var(--text-tertiary);
-    }
-
-    .heatmap-scroll {
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-
-    .heatmap-grid {
-      display: inline-flex;
-      gap: 4px;
-      min-width: 100%;
-      justify-content: space-between;
-    }
-
-    .heatmap-week {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .cell {
-      width: 11px;
-      height: 11px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    .cell.lvl-0 { background: rgba(142, 142, 147, 0.14); }
-    .cell.lvl-1 { background: rgba(var(--code-rgb), 0.28); }
-    .cell.lvl-2 { background: rgba(var(--code-rgb), 0.52); }
-    .cell.lvl-3 { background: rgba(var(--code-rgb), 0.78); }
-    .cell.lvl-4 { background: var(--accent-code); box-shadow: 0 0 6px rgba(var(--code-rgb), 0.55); }
 
     /* Languages */
     .lang-panel {
@@ -535,8 +443,6 @@ export class GitHubActivityComponent implements OnInit {
   user: GitHubUser | null = null;
   displayRepos: GitHubRepo[] = [];
   topLanguages: LanguageStat[] = [];
-  weeks: ContributionDay[][] = [];
-  totalContributions: number | null = null;
   isLoading = true;
 
   constructor(private github: GitHubService) {}
@@ -568,19 +474,6 @@ export class GitHubActivityComponent implements OnInit {
             percent: Math.max(4, Math.round((count / total) * 100))
           }));
       }
-    });
-
-    this.github.getContributions().subscribe(res => {
-      if (!res?.contributions?.length) return;
-      this.totalContributions = res.contributions.reduce((sum, d) => sum + d.count, 0);
-
-      // Group last 52 weeks (up to 364 days) into columns of 7 days
-      const recent = res.contributions.slice(-364);
-      const cols: ContributionDay[][] = [];
-      for (let i = 0; i < recent.length; i += 7) {
-        cols.push(recent.slice(i, i + 7));
-      }
-      this.weeks = cols;
     });
   }
 

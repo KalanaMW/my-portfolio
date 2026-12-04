@@ -35,7 +35,7 @@ import { UiService } from '../../services/ui.service';
                 <li><a href="#education">Education</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="#github">GitHub Activity</a></li>
+                <li><a href="#github">GitHub Repos</a></li>
               </ul>
             </div>
 
