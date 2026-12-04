@@ -76,7 +76,9 @@ import { UiService } from '../../services/ui.service';
   styles: [`
     .footer {
       border-top: 1px solid var(--border-color);
-      background: var(--bg-secondary);
+      background: linear-gradient(180deg, rgba(var(--code-rgb), 0.04) 0%, var(--glass-bg) 100%);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       padding: 48px 0 36px;
     }
 

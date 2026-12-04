@@ -157,14 +157,14 @@ interface NavItem {
     }
 
     .header.scrolled {
-      background: rgba(245, 245, 247, 0.72);
+      background: rgba(242, 248, 244, 0.72);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-bottom-color: var(--border-color);
     }
 
     :host-context(.dark-mode) .header.scrolled {
-      background: rgba(11, 11, 13, 0.72);
+      background: rgba(7, 16, 11, 0.72);
     }
 
     .navbar {

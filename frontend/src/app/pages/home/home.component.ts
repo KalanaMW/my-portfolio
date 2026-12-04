@@ -1172,8 +1172,21 @@ interface LightboxPhoto {
     }
 
     .section {
+      position: relative;
       padding: 88px 0;
       scroll-margin-top: 72px;
+    }
+
+    .section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 82%);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(var(--code-rgb), 0.24), transparent);
+      pointer-events: none;
     }
 
     .code-accent {
@@ -1221,7 +1234,9 @@ interface LightboxPhoto {
       display: flex;
       flex-direction: column;
       gap: 28px;
-      background: radial-gradient(ellipse 85% 60% at 50% 0%, rgba(var(--code-rgb), 0.055), transparent 70%);
+      background:
+        radial-gradient(ellipse 72% 52% at 22% 8%, rgba(var(--code-rgb), 0.14), transparent 62%),
+        radial-gradient(ellipse 58% 55% at 86% 82%, rgba(var(--emerald-rgb), 0.13), transparent 65%);
     }
 
     .hero-status-row {
@@ -1412,9 +1427,9 @@ interface LightboxPhoto {
       max-width: 300px;
       border-radius: 20px;
       overflow: hidden;
-      background: #08080a;
-      border: 1px solid rgba(var(--code-rgb), 0.24);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45), var(--specular-top);
+      background: #07100b;
+      border: 1px solid rgba(var(--code-rgb), 0.28);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 38px rgba(var(--code-rgb), 0.1), var(--specular-top);
     }
 
     .portrait-frame {
@@ -1502,8 +1517,9 @@ interface LightboxPhoto {
     }
 
     .bento-card:hover {
-      border-color: var(--border-strong);
+      border-color: rgba(var(--code-rgb), 0.34);
       background: var(--card-bg-hover);
+      box-shadow: var(--shadow-md), 0 0 28px rgba(var(--code-rgb), 0.08), var(--specular-top);
     }
 
     .card-kicker {

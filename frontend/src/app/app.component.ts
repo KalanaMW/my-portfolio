@@ -19,9 +19,15 @@ import { UiService } from './services/ui.service';
     CommonModule
   ],
   template: `
+    <!-- Living macOS Emerald Aurora Wallpaper -->
     <div class="ambient-backdrop" aria-hidden="true">
-      <div class="ambient-glow ambient-glow-top"></div>
+      <div class="aurora-base"></div>
+      <div class="aurora-orb orb-crown"></div>
+      <div class="aurora-orb orb-emerald-left"></div>
+      <div class="aurora-orb orb-jade-right"></div>
+      <div class="aurora-ribbon"></div>
       <div class="ambient-grid"></div>
+      <div class="ambient-vignette"></div>
     </div>
     <div class="app-container">
       <app-header></app-header>
@@ -46,25 +52,166 @@ import { UiService } from './services/ui.service';
       overflow: hidden;
     }
 
-    .ambient-glow-top {
+    .aurora-base {
       position: absolute;
-      top: -18%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(1200px, 120vw);
-      height: 540px;
-      background: var(--bg-ambient);
-      filter: blur(20px);
+      inset: 0;
+      background: var(--bg-canvas);
+      transition: background 0.4s var(--ease-apple);
     }
 
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      will-change: transform, opacity;
+    }
+
+    /* Top-center #80EF80 crown spotlight */
+    .orb-crown {
+      top: -22%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1240px, 130vw);
+      height: 620px;
+      background: radial-gradient(
+        ellipse 65% 58% at 50% 45%,
+        rgba(128, 239, 128, 0.22) 0%,
+        rgba(34, 197, 94, 0.11) 36%,
+        rgba(6, 78, 59, 0.08) 62%,
+        transparent 78%
+      );
+      filter: blur(42px);
+      animation: auroraCrown 18s ease-in-out infinite alternate;
+    }
+
+    /* Sweeping forest-emerald nebula on the left flank */
+    .orb-emerald-left {
+      top: 26%;
+      left: -14%;
+      width: min(760px, 85vw);
+      height: min(760px, 85vw);
+      background: radial-gradient(
+        circle at 42% 48%,
+        rgba(16, 185, 129, 0.2) 0%,
+        rgba(128, 239, 128, 0.1) 34%,
+        rgba(6, 78, 59, 0.09) 58%,
+        transparent 76%
+      );
+      filter: blur(68px);
+      animation: auroraDriftLeft 24s ease-in-out infinite alternate;
+    }
+
+    /* Warm-cool mint-jade bloom along the lower-right */
+    .orb-jade-right {
+      bottom: -18%;
+      right: -12%;
+      width: min(820px, 90vw);
+      height: min(720px, 85vw);
+      background: radial-gradient(
+        circle at 55% 50%,
+        rgba(128, 239, 128, 0.18) 0%,
+        rgba(52, 211, 153, 0.11) 38%,
+        rgba(13, 92, 62, 0.08) 62%,
+        transparent 78%
+      );
+      filter: blur(72px);
+      animation: auroraDriftRight 28s ease-in-out infinite alternate;
+    }
+
+    /* Diagonal silk light band (macOS Sequoia wallpaper signature) */
+    .aurora-ribbon {
+      position: absolute;
+      top: 12%;
+      left: -20%;
+      width: 140%;
+      height: 46vh;
+      background: linear-gradient(
+        105deg,
+        transparent 10%,
+        rgba(16, 185, 129, 0.07) 34%,
+        rgba(128, 239, 128, 0.11) 50%,
+        rgba(20, 83, 45, 0.07) 68%,
+        transparent 90%
+      );
+      transform: rotate(-8deg);
+      filter: blur(54px);
+      animation: auroraSweep 30s ease-in-out infinite alternate;
+    }
+
+    /* Light-mode tuning: airy botanical mint wash */
+    :host-context(:root:not(.dark-mode)) .orb-crown {
+      background: radial-gradient(
+        ellipse 65% 58% at 50% 45%,
+        rgba(128, 239, 128, 0.34) 0%,
+        rgba(52, 211, 153, 0.14) 45%,
+        transparent 76%
+      );
+    }
+
+    :host-context(:root:not(.dark-mode)) .orb-emerald-left {
+      background: radial-gradient(
+        circle at 42% 48%,
+        rgba(128, 239, 128, 0.26) 0%,
+        rgba(16, 185, 129, 0.11) 48%,
+        transparent 74%
+      );
+    }
+
+    :host-context(:root:not(.dark-mode)) .orb-jade-right {
+      background: radial-gradient(
+        circle at 55% 50%,
+        rgba(52, 211, 153, 0.22) 0%,
+        rgba(128, 239, 128, 0.18) 45%,
+        transparent 74%
+      );
+    }
+
+    /* Crisp emerald coordinate dot matrix */
     .ambient-grid {
       position: absolute;
       inset: 0;
-      opacity: 0.28;
-      background-image: radial-gradient(rgba(142, 142, 147, 0.16) 1px, transparent 1px);
-      background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 10%, transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 15%, #000 10%, transparent 75%);
+      opacity: 0.42;
+      background-image: radial-gradient(rgba(var(--code-rgb), 0.2) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 18%, transparent 86%);
+      -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 18%, transparent 86%);
+    }
+
+    /* Soft cinematic edge depth so center glows pop */
+    .ambient-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 88% 84% at 50% 45%, transparent 56%, rgba(0, 0, 0, 0.34) 100%);
+    }
+
+    :host-context(:root:not(.dark-mode)) .ambient-vignette {
+      background: radial-gradient(ellipse 88% 84% at 50% 45%, transparent 62%, rgba(21, 128, 61, 0.05) 100%);
+    }
+
+    @keyframes auroraCrown {
+      0% { transform: translateX(-50%) translateY(0) scale(1); opacity: 0.92; }
+      100% { transform: translateX(-48%) translateY(18px) scale(1.06); opacity: 1; }
+    }
+
+    @keyframes auroraDriftLeft {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(48px, -36px) scale(1.08); }
+    }
+
+    @keyframes auroraDriftRight {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-44px, -28px) scale(1.07); }
+    }
+
+    @keyframes auroraSweep {
+      0% { transform: rotate(-8deg) translateY(0); opacity: 0.8; }
+      100% { transform: rotate(-5deg) translateY(28px); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb,
+      .aurora-ribbon {
+        animation: none;
+      }
     }
 
     .app-container {
