@@ -71,15 +71,15 @@ import { UiService } from './services/ui.service';
       left: 50%;
       transform: translateX(-50%);
       width: min(1240px, 130vw);
-      height: 620px;
+      height: 600px;
       background: radial-gradient(
         ellipse 65% 58% at 50% 45%,
-        rgba(128, 239, 128, 0.22) 0%,
-        rgba(34, 197, 94, 0.11) 36%,
-        rgba(6, 78, 59, 0.08) 62%,
+        rgba(128, 239, 128, 0.15) 0%,
+        rgba(34, 197, 94, 0.075) 36%,
+        rgba(6, 78, 59, 0.05) 62%,
         transparent 78%
       );
-      filter: blur(42px);
+      filter: blur(46px);
       animation: auroraCrown 18s ease-in-out infinite alternate;
     }
 
@@ -87,16 +87,16 @@ import { UiService } from './services/ui.service';
     .orb-emerald-left {
       top: 26%;
       left: -14%;
-      width: min(760px, 85vw);
-      height: min(760px, 85vw);
+      width: min(740px, 85vw);
+      height: min(740px, 85vw);
       background: radial-gradient(
         circle at 42% 48%,
-        rgba(16, 185, 129, 0.2) 0%,
-        rgba(128, 239, 128, 0.1) 34%,
-        rgba(6, 78, 59, 0.09) 58%,
+        rgba(16, 185, 129, 0.13) 0%,
+        rgba(128, 239, 128, 0.065) 34%,
+        rgba(6, 78, 59, 0.055) 58%,
         transparent 76%
       );
-      filter: blur(68px);
+      filter: blur(72px);
       animation: auroraDriftLeft 24s ease-in-out infinite alternate;
     }
 
@@ -104,16 +104,16 @@ import { UiService } from './services/ui.service';
     .orb-jade-right {
       bottom: -18%;
       right: -12%;
-      width: min(820px, 90vw);
-      height: min(720px, 85vw);
+      width: min(800px, 90vw);
+      height: min(700px, 85vw);
       background: radial-gradient(
         circle at 55% 50%,
-        rgba(128, 239, 128, 0.18) 0%,
-        rgba(52, 211, 153, 0.11) 38%,
-        rgba(13, 92, 62, 0.08) 62%,
+        rgba(128, 239, 128, 0.12) 0%,
+        rgba(52, 211, 153, 0.07) 38%,
+        rgba(13, 92, 62, 0.05) 62%,
         transparent 78%
       );
-      filter: blur(72px);
+      filter: blur(76px);
       animation: auroraDriftRight 28s ease-in-out infinite alternate;
     }
 
@@ -123,17 +123,17 @@ import { UiService } from './services/ui.service';
       top: 12%;
       left: -20%;
       width: 140%;
-      height: 46vh;
+      height: 44vh;
       background: linear-gradient(
         105deg,
         transparent 10%,
-        rgba(16, 185, 129, 0.07) 34%,
-        rgba(128, 239, 128, 0.11) 50%,
-        rgba(20, 83, 45, 0.07) 68%,
+        rgba(16, 185, 129, 0.045) 34%,
+        rgba(128, 239, 128, 0.07) 50%,
+        rgba(20, 83, 45, 0.045) 68%,
         transparent 90%
       );
       transform: rotate(-8deg);
-      filter: blur(54px);
+      filter: blur(58px);
       animation: auroraSweep 30s ease-in-out infinite alternate;
     }
 
@@ -141,8 +141,8 @@ import { UiService } from './services/ui.service';
     :host-context(:root:not(.dark-mode)) .orb-crown {
       background: radial-gradient(
         ellipse 65% 58% at 50% 45%,
-        rgba(128, 239, 128, 0.34) 0%,
-        rgba(52, 211, 153, 0.14) 45%,
+        rgba(128, 239, 128, 0.22) 0%,
+        rgba(52, 211, 153, 0.09) 45%,
         transparent 76%
       );
     }
@@ -150,8 +150,8 @@ import { UiService } from './services/ui.service';
     :host-context(:root:not(.dark-mode)) .orb-emerald-left {
       background: radial-gradient(
         circle at 42% 48%,
-        rgba(128, 239, 128, 0.26) 0%,
-        rgba(16, 185, 129, 0.11) 48%,
+        rgba(128, 239, 128, 0.17) 0%,
+        rgba(16, 185, 129, 0.07) 48%,
         transparent 74%
       );
     }
@@ -159,8 +159,8 @@ import { UiService } from './services/ui.service';
     :host-context(:root:not(.dark-mode)) .orb-jade-right {
       background: radial-gradient(
         circle at 55% 50%,
-        rgba(52, 211, 153, 0.22) 0%,
-        rgba(128, 239, 128, 0.18) 45%,
+        rgba(52, 211, 153, 0.14) 0%,
+        rgba(128, 239, 128, 0.11) 45%,
         transparent 74%
       );
     }
@@ -169,8 +169,8 @@ import { UiService } from './services/ui.service';
     .ambient-grid {
       position: absolute;
       inset: 0;
-      opacity: 0.42;
-      background-image: radial-gradient(rgba(var(--code-rgb), 0.2) 1px, transparent 1px);
+      opacity: 0.28;
+      background-image: radial-gradient(rgba(var(--code-rgb), 0.14) 1px, transparent 1px);
       background-size: 34px 34px;
       mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 18%, transparent 86%);
       -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 18%, transparent 86%);

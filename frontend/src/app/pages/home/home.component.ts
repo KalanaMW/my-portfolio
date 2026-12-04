@@ -1185,7 +1185,7 @@ interface LightboxPhoto {
       transform: translateX(-50%);
       width: min(760px, 82%);
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(var(--code-rgb), 0.24), transparent);
+      background: linear-gradient(90deg, transparent, rgba(var(--code-rgb), 0.16), transparent);
       pointer-events: none;
     }
 
@@ -1235,8 +1235,8 @@ interface LightboxPhoto {
       flex-direction: column;
       gap: 28px;
       background:
-        radial-gradient(ellipse 72% 52% at 22% 8%, rgba(var(--code-rgb), 0.14), transparent 62%),
-        radial-gradient(ellipse 58% 55% at 86% 82%, rgba(var(--emerald-rgb), 0.13), transparent 65%);
+        radial-gradient(ellipse 72% 52% at 22% 8%, rgba(var(--code-rgb), 0.095), transparent 62%),
+        radial-gradient(ellipse 58% 55% at 86% 82%, rgba(var(--emerald-rgb), 0.085), transparent 65%);
     }
 
     .hero-status-row {
@@ -1427,9 +1427,9 @@ interface LightboxPhoto {
       max-width: 300px;
       border-radius: 20px;
       overflow: hidden;
-      background: #07100b;
-      border: 1px solid rgba(var(--code-rgb), 0.28);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 38px rgba(var(--code-rgb), 0.1), var(--specular-top);
+      background: #080c0a;
+      border: 1px solid rgba(var(--code-rgb), 0.2);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 28px rgba(var(--code-rgb), 0.065), var(--specular-top);
     }
 
     .portrait-frame {
