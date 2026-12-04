@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { CV_FILENAME, CV_URL, SOCIAL_PROFILES } from '../../data/socials.data';
+import { UiService } from '../../services/ui.service';
 
 @Component({
   selector: 'app-footer',
@@ -18,6 +20,10 @@ import { CommonModule } from '@angular/common';
             <p class="brand-description">
               Engineering reliable enterprise ERP systems and modern full-stack web experiences.
             </p>
+            <div class="footer-quick-actions">
+              <button type="button" class="footer-pill" (click)="copyEmail()">Copy Email</button>
+              <button type="button" class="footer-pill" (click)="openSpotlight()">⌘K Spotlight</button>
+            </div>
           </div>
 
           <div class="footer-cols">
@@ -29,6 +35,7 @@ import { CommonModule } from '@angular/common';
                 <li><a href="#education">Education</a></li>
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#projects">Projects</a></li>
+                <li><a href="#github">GitHub Activity</a></li>
               </ul>
             </div>
 
@@ -40,25 +47,17 @@ import { CommonModule } from '@angular/common';
                 <li><a href="#activities">Activities</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li>
-                  <a href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612" download="Kalana_Warnakulasooriya_CV.pdf">
-                    Download CV ↓
-                  </a>
+                  <a [href]="cvUrl" [attr.download]="cvFilename">Download CV ↓</a>
                 </li>
               </ul>
             </div>
 
             <div class="footer-col">
-              <h4>Connect</h4>
+              <h4>Socials</h4>
               <ul>
-                <li><a href="mailto:kalanam890@gmail.com">kalanam890&#64;gmail.com</a></li>
-                <li>
-                  <a href="https://www.linkedin.com/in/kalana-madhumalka-19b787334" target="_blank" rel="noopener noreferrer">
-                    LinkedIn ↗
-                  </a>
-                </li>
-                <li>
-                  <a href="https://github.com/KalanaMW" target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
+                <li *ngFor="let s of socials">
+                  <a [href]="s.url" target="_blank" rel="noopener noreferrer">
+                    {{ s.name }} ↗
                   </a>
                 </li>
               </ul>
@@ -77,7 +76,7 @@ import { CommonModule } from '@angular/common';
     .footer {
       border-top: 1px solid var(--border-color);
       background: var(--bg-secondary);
-      padding: 48px 0 28px;
+      padding: 48px 0 36px;
     }
 
     .footer-container {
@@ -127,7 +126,29 @@ import { CommonModule } from '@angular/common';
       color: var(--text-secondary);
       max-width: 320px;
       line-height: 1.6;
-      margin: 0;
+      margin: 0 0 14px;
+    }
+
+    .footer-quick-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .footer-pill {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-subtle);
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .footer-pill:hover {
+      color: var(--accent-code);
+      border-color: rgba(var(--code-rgb), 0.4);
     }
 
     .footer-cols {
@@ -152,7 +173,7 @@ import { CommonModule } from '@angular/common';
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
     }
 
     .footer-col a {
@@ -204,5 +225,18 @@ import { CommonModule } from '@angular/common';
   `]
 })
 export class FooterComponent {
-  currentYear = new Date().getFullYear();
+  readonly currentYear = new Date().getFullYear();
+  readonly socials = SOCIAL_PROFILES;
+  readonly cvUrl = CV_URL;
+  readonly cvFilename = CV_FILENAME;
+
+  constructor(private ui: UiService) {}
+
+  copyEmail() {
+    this.ui.copyEmail();
+  }
+
+  openSpotlight() {
+    this.ui.openSpotlight();
+  }
 }

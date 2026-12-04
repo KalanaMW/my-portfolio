@@ -1,6 +1,7 @@
 import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from '../../services/theme.service';
+import { UiService } from '../../services/ui.service';
 
 interface NavItem {
   id: string;
@@ -58,6 +59,20 @@ interface NavItem {
             <span>Resume</span>
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
+          <button
+            type="button"
+            class="spotlight-trigger"
+            (click)="openSpotlight()"
+            aria-label="Open Spotlight search (Command K)"
+            title="Spotlight Search (⌘K)"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <kbd>⌘K</kbd>
+          </button>
+
           <button
             type="button"
             class="theme-toggle"
@@ -300,6 +315,34 @@ interface NavItem {
       opacity: 1;
     }
 
+    .spotlight-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-pill);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      box-shadow: var(--specular-top);
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .spotlight-trigger kbd {
+      font-family: inherit;
+      font-size: 0.68rem;
+      color: var(--accent-code);
+    }
+
+    .spotlight-trigger:hover {
+      color: var(--text-heading);
+      border-color: rgba(var(--code-rgb), 0.45);
+      background: var(--surface-pill-active);
+    }
+
     .theme-toggle {
       width: 32px;
       height: 32px;
@@ -487,7 +530,10 @@ export class HeaderComponent implements OnInit, OnDestroy {
   activeSection = 'home';
   private themeSubscription?: { unsubscribe(): void };
 
-  constructor(private themeService: ThemeService) {}
+  constructor(
+    private themeService: ThemeService,
+    private uiService: UiService
+  ) {}
 
   ngOnInit() {
     this.themeSubscription = this.themeService.darkMode$.subscribe(
@@ -542,6 +588,11 @@ export class HeaderComponent implements OnInit, OnDestroy {
 
   toggleTheme() {
     this.themeService.toggleTheme();
+  }
+
+  openSpotlight() {
+    this.closeMenu();
+    this.uiService.openSpotlight();
   }
 
   private updateScrollState() {

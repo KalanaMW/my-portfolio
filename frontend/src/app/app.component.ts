@@ -3,11 +3,21 @@ import { RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { HeaderComponent } from './components/header/header.component';
 import { FooterComponent } from './components/footer/footer.component';
+import { SpotlightComponent } from './components/spotlight/spotlight.component';
+import { MacDockComponent } from './components/mac-dock/mac-dock.component';
+import { UiService } from './services/ui.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, CommonModule],
+  imports: [
+    RouterOutlet,
+    HeaderComponent,
+    FooterComponent,
+    SpotlightComponent,
+    MacDockComponent,
+    CommonModule
+  ],
   template: `
     <div class="ambient-backdrop" aria-hidden="true">
       <div class="ambient-glow ambient-glow-top"></div>
@@ -19,6 +29,12 @@ import { FooterComponent } from './components/footer/footer.component';
         <router-outlet></router-outlet>
       </main>
       <app-footer></app-footer>
+    </div>
+    <app-mac-dock></app-mac-dock>
+    <app-spotlight></app-spotlight>
+    <div class="hud-toast" *ngIf="toast$ | async as msg" role="status" aria-live="polite">
+      <span class="hud-check" aria-hidden="true">✓</span>
+      <span>{{ msg }}</span>
     </div>
   `,
   styles: [`
@@ -62,8 +78,43 @@ import { FooterComponent } from './components/footer/footer.component';
     .main-content {
       flex: 1;
     }
+
+    .hud-toast {
+      position: fixed;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--glass-bg-strong);
+      border: 1px solid rgba(var(--code-rgb), 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), var(--specular-top);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      color: var(--text-heading);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      animation: toastSlide 0.22s var(--ease-apple);
+    }
+
+    .hud-check {
+      color: var(--accent-code);
+      font-weight: 700;
+    }
+
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translate(-50%, -8px) scale(0.96); }
+      to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
   `]
 })
 export class AppComponent {
   title = 'Kalana Warnakulasooriya — Portfolio';
+  readonly toast$ = this.ui.toastMessage$;
+
+  constructor(private ui: UiService) {}
 }

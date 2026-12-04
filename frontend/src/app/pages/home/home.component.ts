@@ -1,10 +1,14 @@
-import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { ContactService } from '../../services/contact.service';
 import { ContactMessage } from '../../models/contact-message.model';
 import { ProfessionalExperienceComponent } from '../../components/professional-experience/professional-experience.component';
+import { GitHubActivityComponent } from '../../components/github-activity/github-activity.component';
+import { GitHubRepo, GitHubService } from '../../services/github.service';
+import { UiService } from '../../services/ui.service';
+import { SOCIAL_PROFILES, SocialProfile } from '../../data/socials.data';
 
 interface SkillGroup {
   title: string;
@@ -22,7 +26,7 @@ interface LightboxPhoto {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, ProfessionalExperienceComponent],
+  imports: [CommonModule, FormsModule, ProfessionalExperienceComponent, GitHubActivityComponent],
   animations: [
     trigger('slideDown', [
       state('collapsed', style({
@@ -350,6 +354,10 @@ interface LightboxPhoto {
                   <span class="pill-tag">Stripe</span>
                   <span class="pill-tag">TypeScript</span>
                 </div>
+                <div class="project-links" *ngIf="projectLinks['agrilink'] as link">
+                  <a [href]="link.repo" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub ↗</a>
+                  <a *ngIf="link.live" [href]="link.live" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>
+                </div>
               </div>
             </article>
 
@@ -378,6 +386,10 @@ interface LightboxPhoto {
                   <span class="pill-tag">Docker</span>
                   <span class="pill-tag">Flyway</span>
                 </div>
+                <div class="project-links" *ngIf="projectLinks['gearup'] as link">
+                  <a [href]="link.repo" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub ↗</a>
+                  <a *ngIf="link.live" [href]="link.live" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>
+                </div>
               </div>
             </article>
 
@@ -403,6 +415,10 @@ interface LightboxPhoto {
                   <span class="pill-tag">Node.js</span>
                   <span class="pill-tag">MongoDB</span>
                   <span class="pill-tag">Stripe</span>
+                </div>
+                <div class="project-links" *ngIf="projectLinks['fitsync'] as link">
+                  <a [href]="link.repo" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub ↗</a>
+                  <a *ngIf="link.live" [href]="link.live" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>
                 </div>
               </div>
             </article>
@@ -460,6 +476,10 @@ interface LightboxPhoto {
                     <span class="pill-tag">SQLite</span>
                     <span class="pill-tag">Swagger</span>
                   </div>
+                  <div class="project-links" *ngIf="projectLinks['libreum'] as link">
+                    <a [href]="link.repo" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub ↗</a>
+                    <a *ngIf="link.live" [href]="link.live" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>
+                  </div>
                 </div>
               </article>
 
@@ -484,6 +504,10 @@ interface LightboxPhoto {
                     <span class="pill-tag">TypeScript</span>
                     <span class="pill-tag">SCSS</span>
                     <span class="pill-tag">Vercel Functions</span>
+                  </div>
+                  <div class="project-links">
+                    <a href="https://github.com/KalanaMW/my-portfolio" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub ↗</a>
+                    <a href="https://kalanamw.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link live">Live ↗</a>
                   </div>
                 </div>
               </article>
@@ -510,6 +534,10 @@ interface LightboxPhoto {
                     <span class="pill-tag">React</span>
                     <span class="pill-tag">Inertia.js</span>
                     <span class="pill-tag">Tailwind CSS</span>
+                  </div>
+                  <div class="project-links" *ngIf="projectLinks['gamershub'] as link">
+                    <a [href]="link.repo" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub ↗</a>
+                    <a *ngIf="link.live" [href]="link.live" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>
                   </div>
                 </div>
               </article>
@@ -553,6 +581,9 @@ interface LightboxPhoto {
           </div>
         </div>
       </section>
+
+      <!-- Live GitHub Activity -->
+      <app-github-activity></app-github-activity>
 
       <!-- Technologies & Tools -->
       <section id="skills" class="section">
@@ -1040,14 +1071,18 @@ interface LightboxPhoto {
             </div>
 
             <div class="contact-sidebar">
-              <a href="mailto:kalanam890@gmail.com" class="contact-tile">
-                <span class="tile-label">Email</span>
-                <strong>kalanam890{{ '@' }}gmail.com</strong>
-                <span class="tile-arrow" aria-hidden="true">↗</span>
-              </a>
+              <div class="contact-tile email-tile">
+                <a href="mailto:kalanam890@gmail.com" class="email-main-link">
+                  <span class="tile-label">Email</span>
+                  <strong>kalanam890{{ '@' }}gmail.com</strong>
+                </a>
+                <button type="button" class="copy-pill" (click)="copyEmail()" aria-label="Copy email address">
+                  Copy
+                </button>
+              </div>
 
-              <a href="tel:+94702018278" class="contact-tile">
-                <span class="tile-label">Phone</span>
+              <a href="https://wa.me/94702018278" target="_blank" rel="noopener noreferrer" class="contact-tile">
+                <span class="tile-label">WhatsApp / Phone</span>
                 <strong>+94 70 201 8278</strong>
                 <span class="tile-arrow" aria-hidden="true">↗</span>
               </a>
@@ -1057,18 +1092,6 @@ interface LightboxPhoto {
                 <strong>Kurunegala / Colombo, Sri Lanka</strong>
               </div>
 
-              <a href="https://www.linkedin.com/in/kalana-madhumalka-19b787334" target="_blank" rel="noopener noreferrer" class="contact-tile">
-                <span class="tile-label">LinkedIn</span>
-                <strong>kalana-madhumalka</strong>
-                <span class="tile-arrow" aria-hidden="true">↗</span>
-              </a>
-
-              <a href="https://github.com/KalanaMW" target="_blank" rel="noopener noreferrer" class="contact-tile">
-                <span class="tile-label">GitHub</span>
-                <strong>github.com/KalanaMW</strong>
-                <span class="tile-arrow" aria-hidden="true">↗</span>
-              </a>
-
               <a
                 href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
                 download="Kalana_Warnakulasooriya_CV.pdf"
@@ -1077,6 +1100,39 @@ interface LightboxPhoto {
                 <span class="tile-label">Curriculum Vitae</span>
                 <strong>Download Updated CV (PDF)</strong>
                 <span class="tile-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Socials Bento Strip -->
+          <div class="socials-block">
+            <div class="socials-head">
+              <span class="card-kicker">Connect Online</span>
+              <h3>Maintained Social Profiles</h3>
+            </div>
+            <div class="socials-bento">
+              <a
+                *ngFor="let social of socialProfiles"
+                [href]="social.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="social-bento-card"
+              >
+                <div class="social-card-top">
+                  <span class="social-icon-box" [ngSwitch]="social.id" aria-hidden="true">
+                    <svg *ngSwitchCase="'linkedin'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                    <svg *ngSwitchCase="'github'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <svg *ngSwitchCase="'whatsapp'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2C6.508 2 2.016 6.492 2.016 12.016c0 1.766.461 3.489 1.336 5.008L2 22l5.102-1.336a9.96 9.96 0 0 0 4.929 1.258h.004c5.52 0 10.012-4.492 10.012-10.016A9.95 9.95 0 0 0 19.12 4.93 9.947 9.947 0 0 0 12.031 2zm5.828 14.172c-.246.695-1.434 1.328-1.984 1.41-.508.074-1.168.105-1.883-.121-.434-.137-.992-.324-1.707-.633-3.004-1.297-4.965-4.324-5.117-4.523-.148-.199-1.223-1.629-1.223-3.105 0-1.477.773-2.203 1.047-2.504.273-.301.598-.375.797-.375.199 0 .398.004.574.012.184.008.43-.07.672.512.246.598.844 2.066.918 2.215.074.148.125.324.023.523-.102.199-.148.324-.297.5-.148.172-.316.387-.449.52-.148.148-.305.312-.129.613.172.301.77 1.273 1.656 2.062 1.141 1.016 2.102 1.332 2.402 1.48.301.148.477.125.652-.074.176-.199.75-.875.949-1.176.199-.301.398-.25.672-.148.273.102 1.746.824 2.047.973.301.148.5.223.574.348.074.125.074.723-.172 1.418z"/></svg>
+                    <svg *ngSwitchCase="'instagram'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    <svg *ngSwitchCase="'threads'" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"/></svg>
+                    <svg *ngSwitchCase="'x'" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    <svg *ngSwitchCase="'facebook'" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.491 0-1.956.93-1.956 1.886v2.267h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+                  </span>
+                  <span class="social-ext" aria-hidden="true">↗</span>
+                </div>
+                <strong>{{ social.name }}</strong>
+                <span class="social-handle">{{ social.handle }}</span>
+                <p class="social-tag">{{ social.tagline }}</p>
               </a>
             </div>
           </div>
@@ -1839,6 +1895,32 @@ interface LightboxPhoto {
       flex: 1;
     }
 
+    .project-links {
+      display: flex;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-color);
+      margin-top: 4px;
+    }
+
+    .proj-link {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-heading);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--surface-subtle);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .proj-link:hover,
+    .proj-link.live {
+      color: var(--accent-code);
+      border-color: rgba(var(--code-rgb), 0.4);
+    }
+
     .section-footer {
       margin-top: 28px;
       display: flex;
@@ -2305,6 +2387,127 @@ interface LightboxPhoto {
       background: var(--surface-pill);
     }
 
+    .email-tile {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .email-main-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .copy-pill {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--accent-code);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--code-rgb), 0.35);
+      background: rgba(var(--code-rgb), 0.08);
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, transform 0.2s var(--ease-apple);
+    }
+
+    .copy-pill:hover {
+      background: rgba(var(--code-rgb), 0.18);
+      transform: translateY(-1px);
+    }
+
+    /* Socials Bento Grid */
+    .socials-block {
+      margin-top: 32px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .socials-head {
+      margin-bottom: 16px;
+    }
+
+    .socials-head h3 {
+      font-size: 1.15rem;
+      margin: 0;
+    }
+
+    .socials-bento {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .social-bento-card {
+      padding: 16px;
+      border-radius: 16px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--specular-top);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: border-color 0.2s ease, transform 0.24s var(--ease-apple), background-color 0.2s ease;
+    }
+
+    .social-bento-card:hover {
+      border-color: rgba(var(--code-rgb), 0.45);
+      background: var(--card-bg-hover);
+      transform: translateY(-3px);
+    }
+
+    .social-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .social-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--accent-code);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .social-ext {
+      font-size: 0.82rem;
+      color: var(--text-tertiary);
+    }
+
+    .social-bento-card:hover .social-ext {
+      color: var(--accent-code);
+    }
+
+    .social-bento-card strong {
+      font-size: 0.9rem;
+      color: var(--text-heading);
+    }
+
+    .social-handle {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--accent-code);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .social-tag {
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+      margin: 4px 0 0;
+      line-height: 1.45;
+    }
+
     /* ---------------- Shared macOS Photo Lightbox ---------------- */
     .home-lightbox {
       width: min(920px, calc(100vw - 32px));
@@ -2395,6 +2598,10 @@ interface LightboxPhoto {
       .contact-layout {
         grid-template-columns: 1fr;
       }
+
+      .socials-bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
     @media (max-width: 720px) {
@@ -2422,6 +2629,7 @@ interface LightboxPhoto {
       .skills-bento,
       .awards-grid,
       .activities-grid,
+      .socials-bento,
       .form-row {
         grid-template-columns: 1fr;
       }
@@ -2441,8 +2649,11 @@ interface LightboxPhoto {
     }
   `]
 })
-export class HomeComponent implements OnDestroy {
+export class HomeComponent implements OnInit, OnDestroy {
   @ViewChild('homeLightbox') homeLightbox!: ElementRef<HTMLDialogElement>;
+
+  readonly socialProfiles: SocialProfile[] = SOCIAL_PROFILES;
+  projectLinks: Record<string, { repo: string; live?: string }> = {};
 
   showMoreProjects = false;
   activeLightbox: LightboxPhoto | null = null;
@@ -2509,7 +2720,37 @@ export class HomeComponent implements OnDestroy {
   submitSuccess = false;
   submitError = '';
 
-  constructor(private contactService: ContactService) {}
+  constructor(
+    private contactService: ContactService,
+    private githubService: GitHubService,
+    private uiService: UiService
+  ) {}
+
+  ngOnInit() {
+    this.githubService.getRepos().subscribe(repos => {
+      if (!repos.length) return;
+      const mappings: Record<string, string[]> = {
+        agrilink: ['agrilink'],
+        gearup: ['gearup', 'automobile'],
+        fitsync: ['fitsync'],
+        libreum: ['libreum', 'library'],
+        gamershub: ['gamers', 'gamer']
+      };
+      for (const [key, keywords] of Object.entries(mappings)) {
+        const match: GitHubRepo | undefined = this.githubService.matchRepo(repos, keywords);
+        if (match) {
+          this.projectLinks[key] = {
+            repo: match.html_url,
+            live: match.homepage && match.homepage.startsWith('http') ? match.homepage : undefined
+          };
+        }
+      }
+    });
+  }
+
+  copyEmail() {
+    this.uiService.copyEmail();
+  }
 
   toggleProjects() {
     this.showMoreProjects = !this.showMoreProjects;
