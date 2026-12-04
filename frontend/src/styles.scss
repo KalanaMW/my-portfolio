@@ -20,19 +20,19 @@
   --white-rgb: 255, 255, 255;
   --cream-rgb: 243, 250, 245;
 
-  /* Light Mode (macOS Sonoma Subtle Mint Glass) */
-  --bg-primary: #f5f7f6;
-  --bg-secondary: #edf2ef;
-  --bg-canvas: linear-gradient(180deg, #f3f8f5 0%, #f6f8f7 45%, #f1f6f3 80%, #f5f7f6 100%);
-  --bg-ambient: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(128, 239, 128, 0.16), transparent 68%);
-  --card-bg: rgba(255, 255, 255, 0.76);
-  --card-bg-hover: rgba(255, 255, 255, 0.92);
-  --surface-subtle: rgba(21, 128, 61, 0.032);
-  --surface-pill: rgba(255, 255, 255, 0.74);
-  --surface-pill-active: rgba(255, 255, 255, 0.96);
-  --window-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.9) 0%, rgba(246, 250, 248, 0.88) 100%);
-  --window-chrome: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(236, 242, 239, 0.78) 100%);
-  --window-border: rgba(21, 128, 61, 0.1);
+  /* Light Mode (macOS Sonoma Crisp Neutral + Whisper Mint) */
+  --bg-primary: #f6f7f8;
+  --bg-secondary: #eff1f2;
+  --bg-canvas: linear-gradient(180deg, #f5f7f6 0%, #f6f7f8 45%, #f4f6f5 80%, #f6f7f8 100%);
+  --bg-ambient: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(128, 239, 128, 0.08), transparent 68%);
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-bg-hover: rgba(255, 255, 255, 0.94);
+  --surface-subtle: rgba(0, 0, 0, 0.032);
+  --surface-pill: rgba(255, 255, 255, 0.76);
+  --surface-pill-active: rgba(255, 255, 255, 0.98);
+  --window-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 249, 250, 0.9) 100%);
+  --window-chrome: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 240, 242, 0.78) 100%);
+  --window-border: rgba(0, 0, 0, 0.09);
   --window-shadow:
     0 30px 80px rgba(10, 42, 24, 0.1),
     0 2px 6px rgba(10, 42, 24, 0.05),
@@ -77,47 +77,47 @@
   --palette-orange: #80EF80;
   --orange-rgb: 128, 239, 128;
 
-  --bg-primary: #090c0b;
-  --bg-secondary: #0e1311;
-  --bg-canvas: linear-gradient(180deg, #09110d 0%, #090b0c 30%, #0a120e 58%, #090c0b 84%, #0a110e 100%);
-  --bg-ambient: radial-gradient(ellipse 75% 50% at 50% -5%, rgba(128, 239, 128, 0.15), rgba(16, 185, 129, 0.055) 48%, transparent 72%);
+  --bg-primary: #0a0b0c;
+  --bg-secondary: #0f1112;
+  --bg-canvas: linear-gradient(180deg, #0a0e0c 0%, #0a0b0c 32%, #0b0e0d 60%, #0a0b0c 100%);
+  --bg-ambient: radial-gradient(ellipse 75% 50% at 50% -5%, rgba(128, 239, 128, 0.075), rgba(16, 185, 129, 0.025) 48%, transparent 72%);
 
-  --card-bg: rgba(18, 24, 21, 0.56);
-  --card-bg-hover: rgba(24, 33, 28, 0.7);
-  --surface-subtle: rgba(128, 239, 128, 0.034);
-  --surface-pill: rgba(19, 25, 22, 0.64);
-  --surface-pill-active: rgba(128, 239, 128, 0.11);
+  --card-bg: rgba(20, 22, 23, 0.62);
+  --card-bg-hover: rgba(27, 30, 31, 0.74);
+  --surface-subtle: rgba(255, 255, 255, 0.038);
+  --surface-pill: rgba(20, 22, 23, 0.72);
+  --surface-pill-active: rgba(255, 255, 255, 0.1);
 
-  --window-bg: linear-gradient(165deg, rgba(22, 29, 25, 0.78) 0%, rgba(12, 15, 14, 0.9) 100%);
-  --window-chrome: linear-gradient(180deg, rgba(128, 239, 128, 0.075) 0%, rgba(20, 26, 23, 0.35) 100%);
-  --window-border: rgba(128, 239, 128, 0.12);
+  --window-bg: linear-gradient(165deg, rgba(24, 26, 27, 0.84) 0%, rgba(13, 14, 15, 0.92) 100%);
+  --window-chrome: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.025) 100%);
+  --window-border: rgba(255, 255, 255, 0.105);
   --window-shadow:
     0 40px 100px rgba(0, 0, 0, 0.68),
-    0 0 50px rgba(16, 185, 129, 0.045),
-    inset 0 1px 0 rgba(128, 239, 128, 0.12);
+    0 0 42px rgba(16, 185, 129, 0.025),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
 
-  --text-primary: #f4f6f5;
-  --text-secondary: #9aa79f;
-  --text-tertiary: #6e7d74;
+  --text-primary: #f5f5f7;
+  --text-secondary: #9a9fa3;
+  --text-tertiary: #6e7378;
   --text-heading: #ffffff;
 
-  --border-color: rgba(128, 239, 128, 0.088);
-  --border-strong: rgba(128, 239, 128, 0.18);
-  --specular-top: inset 0 1px 0 rgba(128, 239, 128, 0.09);
+  --border-color: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --specular-top: inset 0 1px 0 rgba(255, 255, 255, 0.09);
 
-  --accent: #f4f7f5;
-  --accent-contrast: #08100c;
+  --accent: #f5f5f7;
+  --accent-contrast: #0a0b0c;
   --accent-warm: #80EF80;
-  --accent-glow: rgba(128, 239, 128, 0.18);
+  --accent-glow: rgba(128, 239, 128, 0.16);
   --hero-text-glow: 0 0 38px rgba(255, 255, 255, 0.18);
-  --code-text-glow: 0 0 28px rgba(128, 239, 128, 0.28);
+  --code-text-glow: 0 0 26px rgba(128, 239, 128, 0.26);
 
-  --glass-bg: rgba(16, 22, 19, 0.68);
-  --glass-border: rgba(128, 239, 128, 0.1);
-  --glass-shadow: 0 16px 46px rgba(0, 0, 0, 0.48), 0 0 24px rgba(16, 185, 129, 0.035);
-  --glass-bg-strong: rgba(15, 21, 18, 0.85);
-  --glass-border-strong: rgba(128, 239, 128, 0.16);
-  --glass-shadow-strong: 0 26px 68px rgba(0, 0, 0, 0.62), 0 0 32px rgba(16, 185, 129, 0.05);
+  --glass-bg: rgba(18, 20, 21, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.095);
+  --glass-shadow: 0 16px 46px rgba(0, 0, 0, 0.48);
+  --glass-bg-strong: rgba(17, 19, 20, 0.88);
+  --glass-border-strong: rgba(255, 255, 255, 0.14);
+  --glass-shadow-strong: 0 26px 68px rgba(0, 0, 0, 0.62);
 
   --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.34);
   --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.48);
@@ -133,7 +133,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
 }
 

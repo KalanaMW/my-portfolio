@@ -1185,7 +1185,7 @@ interface LightboxPhoto {
       transform: translateX(-50%);
       width: min(760px, 82%);
       height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(var(--code-rgb), 0.16), transparent);
+      background: linear-gradient(90deg, transparent, rgba(var(--code-rgb), 0.09), transparent);
       pointer-events: none;
     }
 
@@ -1235,8 +1235,8 @@ interface LightboxPhoto {
       flex-direction: column;
       gap: 28px;
       background:
-        radial-gradient(ellipse 72% 52% at 22% 8%, rgba(var(--code-rgb), 0.095), transparent 62%),
-        radial-gradient(ellipse 58% 55% at 86% 82%, rgba(var(--emerald-rgb), 0.085), transparent 65%);
+        radial-gradient(ellipse 72% 52% at 22% 8%, rgba(var(--code-rgb), 0.048), transparent 62%),
+        radial-gradient(ellipse 58% 55% at 86% 82%, rgba(var(--emerald-rgb), 0.042), transparent 65%);
     }
 
     .hero-status-row {
@@ -2810,14 +2810,7 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   scrollTo(sectionId: string, event?: Event) {
     event?.preventDefault();
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offsetTop = element.getBoundingClientRect().top + window.scrollY - 74;
-      window.scrollTo({
-        top: Math.max(0, offsetTop),
-        behavior: 'smooth'
-      });
-    }
+    this.uiService.scrollToSection(sectionId);
   }
 
   nextImage(carouselKey: string, totalImages: number) {

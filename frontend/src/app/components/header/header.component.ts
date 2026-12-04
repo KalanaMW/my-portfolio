@@ -1,4 +1,14 @@
-import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  OnDestroy,
+  OnInit,
+  QueryList,
+  ViewChild,
+  ViewChildren
+} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ThemeService } from '../../services/theme.service';
 import { UiService } from '../../services/ui.service';
@@ -24,12 +34,22 @@ interface NavItem {
           </span>
         </a>
 
-        <!-- Center: Floating macOS Glass Segmented Control -->
+        <!-- Center: Floating macOS Glass Segmented Control with Sliding Indicator -->
         <div class="nav-pill-wrap">
-          <div class="nav-pill" role="navigation" aria-label="Page sections">
+          <div #navPill class="nav-pill" role="navigation" aria-label="Page sections">
+            <span
+              class="nav-indicator"
+              [class.ready]="indicatorReady"
+              [class.animate]="indicatorAnimate"
+              [style.transform]="'translate3d(' + indicatorLeft + 'px, 0, 0)'"
+              [style.width.px]="indicatorWidth"
+              aria-hidden="true"
+            ></span>
             <a
+              #navLinkEl
               *ngFor="let item of navItems"
               [href]="'#' + item.id"
+              [attr.data-section]="item.id"
               class="nav-link"
               [class.active]="activeSection === item.id"
               (click)="scrollTo(item.id, $event)"
@@ -39,7 +59,7 @@ interface NavItem {
           </div>
         </div>
 
-        <!-- Right: External links + Theme Control -->
+        <!-- Right: External links + Spotlight + Theme Control -->
         <div class="nav-actions">
           <a
             href="https://www.linkedin.com/in/kalana-madhumalka-19b787334"
@@ -151,20 +171,20 @@ interface NavItem {
       left: 0;
       right: 0;
       z-index: 1000;
-      transition: background-color 0.3s var(--ease-apple), border-color 0.3s var(--ease-apple), backdrop-filter 0.3s var(--ease-apple);
+      transition: background-color 0.35s var(--ease-apple), border-color 0.35s var(--ease-apple), backdrop-filter 0.35s var(--ease-apple);
       background: transparent;
       border-bottom: 1px solid transparent;
     }
 
     .header.scrolled {
-      background: rgba(242, 248, 244, 0.72);
+      background: rgba(246, 248, 247, 0.74);
       backdrop-filter: blur(22px) saturate(180%);
       -webkit-backdrop-filter: blur(22px) saturate(180%);
       border-bottom-color: var(--border-color);
     }
 
     :host-context(.dark-mode) .header.scrolled {
-      background: rgba(7, 16, 11, 0.72);
+      background: rgba(10, 11, 12, 0.76);
     }
 
     .navbar {
@@ -230,6 +250,7 @@ interface NavItem {
     }
 
     .nav-pill {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 2px;
@@ -237,36 +258,38 @@ interface NavItem {
       border-radius: 999px;
       background: var(--surface-pill);
       border: 1px solid var(--border-color);
-      box-shadow: var(--specular-top), 0 6px 24px rgba(0, 0, 0, 0.14);
+      box-shadow: var(--specular-top), 0 6px 24px rgba(0, 0, 0, 0.16);
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
     }
 
-    .nav-link {
-      position: relative;
-      font-size: 0.77rem;
-      font-weight: 500;
-      letter-spacing: -0.005em;
-      color: var(--text-secondary);
-      padding: 6px 11px;
+    /* True sliding Apple segmented indicator + top green glow bar */
+    .nav-indicator {
+      position: absolute;
+      top: 4px;
+      left: 0;
+      height: calc(100% - 8px);
       border-radius: 999px;
-      white-space: nowrap;
-      transition: color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .nav-link:hover {
-      color: var(--text-heading);
-      background: rgba(142, 142, 147, 0.1);
-    }
-
-    .nav-link.active {
-      color: var(--accent-code);
       background: var(--surface-pill-active);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(var(--code-rgb), 0.2);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(var(--code-rgb), 0.22);
+      pointer-events: none;
+      opacity: 0;
+      will-change: transform, width;
+      z-index: 0;
     }
 
-    /* Signature Apple/macOS luminous top glow on active pill */
-    .nav-link.active::before {
+    .nav-indicator.ready {
+      opacity: 1;
+    }
+
+    .nav-indicator.animate {
+      transition:
+        transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.22s ease;
+    }
+
+    .nav-indicator::before {
       content: '';
       position: absolute;
       top: -5px;
@@ -278,6 +301,27 @@ interface NavItem {
       background: var(--accent-code);
       box-shadow: 0 0 12px rgba(var(--code-rgb), 0.9);
       opacity: 0.95;
+    }
+
+    .nav-link {
+      position: relative;
+      z-index: 1;
+      font-size: 0.77rem;
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      color: var(--text-secondary);
+      padding: 6px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: color 0.26s var(--ease-apple);
+    }
+
+    .nav-link:hover {
+      color: var(--text-heading);
+    }
+
+    .nav-link.active {
+      color: var(--accent-code);
     }
 
     /* Right quick actions */
@@ -442,7 +486,7 @@ interface NavItem {
 
     .mobile-link.active,
     .mobile-link:hover {
-      color: var(--text-heading);
+      color: var(--accent-code);
       background: var(--surface-pill-active);
       border-color: var(--border-color);
     }
@@ -511,7 +555,10 @@ interface NavItem {
     }
   `]
 })
-export class HeaderComponent implements OnInit, OnDestroy {
+export class HeaderComponent implements OnInit, AfterViewInit, OnDestroy {
+  @ViewChild('navPill') navPill?: ElementRef<HTMLElement>;
+  @ViewChildren('navLinkEl') navLinkEls?: QueryList<ElementRef<HTMLAnchorElement>>;
+
   readonly navItems: NavItem[] = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About' },
@@ -528,7 +575,16 @@ export class HeaderComponent implements OnInit, OnDestroy {
   isScrolled = false;
   isDarkMode = true;
   activeSection = 'home';
+
+  indicatorLeft = 0;
+  indicatorWidth = 0;
+  indicatorReady = false;
+  indicatorAnimate = false;
+
   private themeSubscription?: { unsubscribe(): void };
+  private isProgrammaticScroll = false;
+  private scrollRafPending = false;
+  private resizeObserver?: ResizeObserver;
 
   constructor(
     private themeService: ThemeService,
@@ -542,13 +598,36 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.updateScrollState();
   }
 
+  ngAfterViewInit() {
+    // Measure once layout & fonts settle so the indicator starts cleanly with no initial jump
+    requestAnimationFrame(() => {
+      this.syncIndicator(false);
+      requestAnimationFrame(() => {
+        this.indicatorAnimate = true;
+      });
+    });
+
+    if (typeof ResizeObserver !== 'undefined' && this.navPill?.nativeElement) {
+      this.resizeObserver = new ResizeObserver(() => this.syncIndicator(false));
+      this.resizeObserver.observe(this.navPill.nativeElement);
+    }
+
+    document.fonts?.ready?.then(() => this.syncIndicator(false));
+  }
+
   ngOnDestroy() {
     this.themeSubscription?.unsubscribe();
+    this.resizeObserver?.disconnect();
   }
 
   @HostListener('window:scroll')
   onWindowScroll() {
-    this.updateScrollState();
+    if (this.scrollRafPending) return;
+    this.scrollRafPending = true;
+    requestAnimationFrame(() => {
+      this.scrollRafPending = false;
+      this.updateScrollState();
+    });
   }
 
   @HostListener('window:resize')
@@ -556,6 +635,7 @@ export class HeaderComponent implements OnInit, OnDestroy {
     if (window.innerWidth > 1180 && this.isMenuOpen) {
       this.closeMenu();
     }
+    this.syncIndicator(false);
   }
 
   @HostListener('document:keydown.escape')
@@ -574,16 +654,15 @@ export class HeaderComponent implements OnInit, OnDestroy {
   scrollTo(sectionId: string, event?: Event) {
     event?.preventDefault();
     this.closeMenu();
-    this.activeSection = sectionId;
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const headerOffset = 74;
-      const offsetPosition = element.getBoundingClientRect().top + window.scrollY - headerOffset;
-      window.scrollTo({
-        top: Math.max(0, offsetPosition),
-        behavior: 'smooth'
-      });
-    }
+
+    // Lock scroll-spy while gliding directly to the clicked target so the bar glides smoothly in one sweep
+    this.isProgrammaticScroll = true;
+    this.setActiveSection(sectionId);
+
+    this.uiService.scrollToSection(sectionId, () => {
+      this.isProgrammaticScroll = false;
+      this.updateScrollState();
+    });
   }
 
   toggleTheme() {
@@ -595,11 +674,56 @@ export class HeaderComponent implements OnInit, OnDestroy {
     this.uiService.openSpotlight();
   }
 
+  private setActiveSection(sectionId: string) {
+    if (this.activeSection !== sectionId) {
+      this.activeSection = sectionId;
+      this.syncIndicator(true);
+    }
+  }
+
+  private syncIndicator(animate: boolean) {
+    const links = this.navLinkEls?.toArray();
+    if (!links?.length) return;
+
+    const target = links.find(
+      ref => ref.nativeElement.getAttribute('data-section') === this.activeSection
+    );
+    if (!target) return;
+
+    const el = target.nativeElement;
+    if (el.offsetWidth === 0) return;
+
+    if (!animate) {
+      const prev = this.indicatorAnimate;
+      this.indicatorAnimate = false;
+      this.indicatorLeft = el.offsetLeft;
+      this.indicatorWidth = el.offsetWidth;
+      this.indicatorReady = true;
+      requestAnimationFrame(() => {
+        this.indicatorAnimate = prev;
+      });
+    } else {
+      this.indicatorLeft = el.offsetLeft;
+      this.indicatorWidth = el.offsetWidth;
+      this.indicatorReady = true;
+    }
+  }
+
   private updateScrollState() {
     const scrollY = window.scrollY || window.pageYOffset || 0;
     this.isScrolled = scrollY > 24;
 
-    const triggerOffset = 150;
+    if (this.isProgrammaticScroll) return;
+
+    // If scrolled right to the bottom, highlight Contact cleanly
+    const nearBottom =
+      window.innerHeight + scrollY >= document.documentElement.scrollHeight - 40;
+    if (nearBottom) {
+      this.setActiveSection('contact');
+      return;
+    }
+
+    const triggerOffset = 180;
     let current = 'home';
     for (const item of this.navItems) {
       const el = document.getElementById(item.id);
@@ -607,6 +731,6 @@ export class HeaderComponent implements OnInit, OnDestroy {
         current = item.id;
       }
     }
-    this.activeSection = current;
+    this.setActiveSection(current);
   }
 }

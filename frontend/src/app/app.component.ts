@@ -65,84 +65,84 @@ import { UiService } from './services/ui.service';
       will-change: transform, opacity;
     }
 
-    /* Top-center #80EF80 crown spotlight */
+    /* Top-center #80EF80 crown spotlight (subtle) */
     .orb-crown {
       top: -22%;
       left: 50%;
       transform: translateX(-50%);
-      width: min(1240px, 130vw);
-      height: 600px;
+      width: min(1200px, 125vw);
+      height: 560px;
       background: radial-gradient(
         ellipse 65% 58% at 50% 45%,
-        rgba(128, 239, 128, 0.15) 0%,
-        rgba(34, 197, 94, 0.075) 36%,
-        rgba(6, 78, 59, 0.05) 62%,
+        rgba(128, 239, 128, 0.075) 0%,
+        rgba(34, 197, 94, 0.035) 36%,
+        rgba(6, 78, 59, 0.02) 62%,
         transparent 78%
       );
-      filter: blur(46px);
+      filter: blur(52px);
       animation: auroraCrown 18s ease-in-out infinite alternate;
     }
 
-    /* Sweeping forest-emerald nebula on the left flank */
+    /* Soft emerald nebula on the left flank */
     .orb-emerald-left {
       top: 26%;
       left: -14%;
-      width: min(740px, 85vw);
-      height: min(740px, 85vw);
+      width: min(720px, 85vw);
+      height: min(720px, 85vw);
       background: radial-gradient(
         circle at 42% 48%,
-        rgba(16, 185, 129, 0.13) 0%,
-        rgba(128, 239, 128, 0.065) 34%,
-        rgba(6, 78, 59, 0.055) 58%,
+        rgba(16, 185, 129, 0.06) 0%,
+        rgba(128, 239, 128, 0.03) 34%,
+        rgba(6, 78, 59, 0.02) 58%,
         transparent 76%
       );
-      filter: blur(72px);
+      filter: blur(78px);
       animation: auroraDriftLeft 24s ease-in-out infinite alternate;
     }
 
-    /* Warm-cool mint-jade bloom along the lower-right */
+    /* Soft mint-jade bloom along the lower-right */
     .orb-jade-right {
       bottom: -18%;
       right: -12%;
-      width: min(800px, 90vw);
-      height: min(700px, 85vw);
+      width: min(780px, 90vw);
+      height: min(680px, 85vw);
       background: radial-gradient(
         circle at 55% 50%,
-        rgba(128, 239, 128, 0.12) 0%,
-        rgba(52, 211, 153, 0.07) 38%,
-        rgba(13, 92, 62, 0.05) 62%,
+        rgba(128, 239, 128, 0.06) 0%,
+        rgba(52, 211, 153, 0.032) 38%,
+        rgba(13, 92, 62, 0.02) 62%,
         transparent 78%
       );
-      filter: blur(76px);
+      filter: blur(80px);
       animation: auroraDriftRight 28s ease-in-out infinite alternate;
     }
 
-    /* Diagonal silk light band (macOS Sequoia wallpaper signature) */
+    /* Whisper-subtle diagonal aurora ribbon */
     .aurora-ribbon {
       position: absolute;
       top: 12%;
       left: -20%;
       width: 140%;
-      height: 44vh;
+      height: 42vh;
       background: linear-gradient(
         105deg,
         transparent 10%,
-        rgba(16, 185, 129, 0.045) 34%,
-        rgba(128, 239, 128, 0.07) 50%,
-        rgba(20, 83, 45, 0.045) 68%,
+        rgba(16, 185, 129, 0.022) 34%,
+        rgba(128, 239, 128, 0.035) 50%,
+        rgba(20, 83, 45, 0.02) 68%,
         transparent 90%
       );
       transform: rotate(-8deg);
-      filter: blur(58px);
+      filter: blur(62px);
       animation: auroraSweep 30s ease-in-out infinite alternate;
     }
 
-    /* Light-mode tuning: airy botanical mint wash */
+    /* Light-mode tuning: whisper-soft mint wash */
     :host-context(:root:not(.dark-mode)) .orb-crown {
       background: radial-gradient(
         ellipse 65% 58% at 50% 45%,
-        rgba(128, 239, 128, 0.22) 0%,
-        rgba(52, 211, 153, 0.09) 45%,
+        rgba(128, 239, 128, 0.11) 0%,
+        rgba(52, 211, 153, 0.045) 45%,
         transparent 76%
       );
     }
@@ -150,8 +150,8 @@ import { UiService } from './services/ui.service';
     :host-context(:root:not(.dark-mode)) .orb-emerald-left {
       background: radial-gradient(
         circle at 42% 48%,
-        rgba(128, 239, 128, 0.17) 0%,
-        rgba(16, 185, 129, 0.07) 48%,
+        rgba(128, 239, 128, 0.085) 0%,
+        rgba(16, 185, 129, 0.035) 48%,
         transparent 74%
       );
     }
@@ -159,19 +159,19 @@ import { UiService } from './services/ui.service';
     :host-context(:root:not(.dark-mode)) .orb-jade-right {
       background: radial-gradient(
         circle at 55% 50%,
-        rgba(52, 211, 153, 0.14) 0%,
-        rgba(128, 239, 128, 0.11) 45%,
+        rgba(52, 211, 153, 0.07) 0%,
+        rgba(128, 239, 128, 0.055) 45%,
         transparent 74%
       );
     }
 
-    /* Crisp emerald coordinate dot matrix */
+    /* Subtle coordinate dot matrix */
     .ambient-grid {
       position: absolute;
       inset: 0;
-      opacity: 0.28;
-      background-image: radial-gradient(rgba(var(--code-rgb), 0.14) 1px, transparent 1px);
-      background-size: 34px 34px;
+      opacity: 0.18;
+      background-image: radial-gradient(rgba(var(--code-rgb), 0.12) 1px, transparent 1px);
+      background-size: 36px 36px;
       mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 18%, transparent 86%);
       -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 18%, transparent 86%);
     }

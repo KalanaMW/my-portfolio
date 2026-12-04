@@ -30,23 +30,23 @@ import { UiService } from '../../services/ui.service';
             <div class="footer-col">
               <h4>Navigate</h4>
               <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#github">GitHub Repos</a></li>
+                <li><a href="#home" (click)="scrollTo('home', $event)">Home</a></li>
+                <li><a href="#about" (click)="scrollTo('about', $event)">About</a></li>
+                <li><a href="#education" (click)="scrollTo('education', $event)">Education</a></li>
+                <li><a href="#experience" (click)="scrollTo('experience', $event)">Experience</a></li>
+                <li><a href="#projects" (click)="scrollTo('projects', $event)">Projects</a></li>
+                <li><a href="#github" (click)="scrollTo('github', $event)">GitHub Repos</a></li>
               </ul>
             </div>
 
             <div class="footer-col">
               <h4>More</h4>
               <ul>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#awards">Awards</a></li>
-                <li><a href="#activities">Activities</a></li>
-                <li><a href="#references">References</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="#skills" (click)="scrollTo('skills', $event)">Skills</a></li>
+                <li><a href="#awards" (click)="scrollTo('awards', $event)">Awards</a></li>
+                <li><a href="#activities" (click)="scrollTo('activities', $event)">Activities</a></li>
+                <li><a href="#references" (click)="scrollTo('references', $event)">References</a></li>
+                <li><a href="#contact" (click)="scrollTo('contact', $event)">Contact</a></li>
                 <li>
                   <a [href]="cvUrl" [attr.download]="cvFilename">Download CV ↓</a>
                 </li>
@@ -76,7 +76,7 @@ import { UiService } from '../../services/ui.service';
   styles: [`
     .footer {
       border-top: 1px solid var(--border-color);
-      background: linear-gradient(180deg, rgba(var(--code-rgb), 0.04) 0%, var(--glass-bg) 100%);
+      background: linear-gradient(180deg, rgba(var(--code-rgb), 0.015) 0%, var(--glass-bg) 100%);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       padding: 48px 0 36px;
@@ -241,5 +241,10 @@ export class FooterComponent {
 
   openSpotlight() {
     this.ui.openSpotlight();
+  }
+
+  scrollTo(sectionId: string, event: Event) {
+    event.preventDefault();
+    this.ui.scrollToSection(sectionId);
   }
 }
