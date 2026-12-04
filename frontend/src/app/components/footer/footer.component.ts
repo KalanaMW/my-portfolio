@@ -45,6 +45,7 @@ import { UiService } from '../../services/ui.service';
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#awards">Awards</a></li>
                 <li><a href="#activities">Activities</a></li>
+                <li><a href="#references">References</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li>
                   <a [href]="cvUrl" [attr.download]="cvFilename">Download CV ↓</a>

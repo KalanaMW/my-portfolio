@@ -6,6 +6,7 @@ import { ContactService } from '../../services/contact.service';
 import { ContactMessage } from '../../models/contact-message.model';
 import { ProfessionalExperienceComponent } from '../../components/professional-experience/professional-experience.component';
 import { GitHubActivityComponent } from '../../components/github-activity/github-activity.component';
+import { ReferencesComponent } from '../../components/references/references.component';
 import { GitHubRepo, GitHubService } from '../../services/github.service';
 import { UiService } from '../../services/ui.service';
 import { SOCIAL_PROFILES, SocialProfile } from '../../data/socials.data';
@@ -26,7 +27,7 @@ interface LightboxPhoto {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, FormsModule, ProfessionalExperienceComponent, GitHubActivityComponent],
+  imports: [CommonModule, FormsModule, ProfessionalExperienceComponent, GitHubActivityComponent, ReferencesComponent],
   animations: [
     trigger('slideDown', [
       state('collapsed', style({
@@ -974,6 +975,9 @@ interface LightboxPhoto {
           </div>
         </div>
       </section>
+
+      <!-- References & Testimonials -->
+      <app-references></app-references>
 
       <!-- Contact Section: macOS Mail-Inspired Window -->
       <section id="contact" class="section contact-section">

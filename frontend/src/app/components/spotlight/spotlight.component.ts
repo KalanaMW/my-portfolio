@@ -394,6 +394,7 @@ export class SpotlightComponent implements OnInit, OnDestroy {
       { id: 'nav-skills', label: 'Technologies & Tools', subtitle: '.NET, C#, React, SQL Server, RabbitMQ, Docker', group: 'Navigate', keywords: 'skills stack dotnet c# react angular spring boot rabbitmq sql docker', run: () => this.ui.scrollToSection('skills') },
       { id: 'nav-awards', label: 'Honors & Awards', subtitle: 'CodeAréna \'25, MoraXtreme 10.0, CodeRush, Devthon', group: 'Navigate', keywords: 'awards hackathons codearena moraxtreme coderush devthon', run: () => this.ui.scrollToSection('awards') },
       { id: 'nav-act', label: 'Leadership & Activities', subtitle: 'Volunteering, Convocation, Transcript, A/L Results, Karate', group: 'Navigate', keywords: 'activities leadership graduation diploma convocation transcript al results karate', run: () => this.ui.scrollToSection('activities') },
+      { id: 'nav-refs', label: 'References & Testimonials', subtitle: 'Agrithmics Leadership & UoM Lecturer Referees', group: 'Navigate', keywords: 'references referees testimonials endorsements shivanka methma roshani agrithmics uom', run: () => this.ui.scrollToSection('references') },
       { id: 'nav-contact', label: 'Socials & Contact', subtitle: 'Send a message or connect on socials', group: 'Navigate', keywords: 'contact message socials whatsapp instagram threads x facebook', run: () => this.ui.scrollToSection('contact') }
     ];
 
