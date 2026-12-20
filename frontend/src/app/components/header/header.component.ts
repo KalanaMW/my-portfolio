@@ -74,7 +74,7 @@ interface NavItem {
             <span class="arrow" aria-hidden="true">↗</span>
           </a>
           <a
-            href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
+            href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=20261220"
             target="_blank"
             rel="noopener noreferrer"
             class="action-link"
@@ -156,7 +156,7 @@ interface NavItem {
             LinkedIn ↗
           </a>
           <a
-            href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
+            href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=20261220"
             download="Kalana_Warnakulasooriya_CV.pdf"
             class="mobile-action primary"
             (click)="closeMenu()"

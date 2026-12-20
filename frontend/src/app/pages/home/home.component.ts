@@ -62,7 +62,7 @@ interface LightboxPhoto {
                   <rect x="4" y="11" width="16" height="10" rx="2"/>
                   <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
                 </svg>
-                <span>kalanamw.vercel.app</span>
+                <span>kalanamw.is-a.dev</span>
               </div>
               <span class="mac-window-plus" aria-hidden="true">+</span>
             </div>
@@ -96,7 +96,7 @@ interface LightboxPhoto {
 
                   <div class="hero-buttons">
                     <a
-                      href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
+                      href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=20261220"
                       download="Kalana_Warnakulasooriya_CV.pdf"
                       class="btn btn-primary"
                     >
@@ -508,7 +508,7 @@ interface LightboxPhoto {
                   </div>
                   <div class="project-links">
                     <a href="https://github.com/KalanaMW/my-portfolio" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub ↗</a>
-                    <a href="https://kalanamw.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link live">Live ↗</a>
+                    <a href="https://kalanamw.is-a.dev" target="_blank" rel="noopener noreferrer" class="proj-link live">Live ↗</a>
                   </div>
                 </div>
               </article>
@@ -1097,7 +1097,7 @@ interface LightboxPhoto {
               </div>
 
               <a
-                href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612"
+                href="assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=20261220"
                 download="Kalana_Warnakulasooriya_CV.pdf"
                 class="contact-tile resume-tile"
               >

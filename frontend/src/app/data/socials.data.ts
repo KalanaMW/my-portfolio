@@ -18,7 +18,7 @@ export interface SocialProfile {
 export const CONTACT_EMAIL = 'kalanam890@gmail.com';
 export const CONTACT_PHONE_DISPLAY = '+94 70 201 8278';
 export const CONTACT_PHONE_TEL = '+94702018278';
-export const CV_URL = 'assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=202612';
+export const CV_URL = 'assets/cv/Kalana_Warnakulasooriya_CV.pdf?v=20261220';
 export const CV_FILENAME = 'Kalana_Warnakulasooriya_CV.pdf';
 
 export const SOCIAL_PROFILES: SocialProfile[] = [

@@ -71,7 +71,7 @@ export default async function handler(req, res) {
       replyTo: cleanEmail,
       subject: `Portfolio Contact: ${cleanSubject}`,
       text: [
-        'New message from kalanamw.vercel.app contact form',
+        'New message from kalanamw.is-a.dev contact form',
         '==========================================',
         `From: ${cleanName}`,
         `Email: ${cleanEmail}`,
